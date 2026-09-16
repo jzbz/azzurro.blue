@@ -1,13 +1,12 @@
 /* azzurro.blue
  *
- * Four jobs: remember a light/dark choice, drive the window rebuilt in the
- * page, copy the commands, and run artwork.rs's colour extraction over the
- * sleeves on a canvas.
+ * Three jobs: remember a light/dark choice, drive the window rebuilt in the
+ * page, and copy the commands.
  *
  * Nothing here is required to read the page. The queue, the transport bar and
  * the commands are all in index.html already, with the first track selected
  * and its tint set inline; this file only takes over so that clicking and
- * arrowing between rows works, and so the demo can measure real pixels.
+ * arrowing between rows works.
  */
 (function () {
     "use strict";
@@ -141,17 +140,6 @@
     var win = document.getElementById("win");
     var list = document.getElementById("tracks");
 
-    /* The tint each sleeve carries, as the markup states it.
-     *
-     * This used to prefer a value measured from the sleeve's own pixels, with
-     * the markup as fallback — but the only thing that ran the measuring was
-     * the colour lab, and that section is gone. The fallback was therefore the
-     * whole behaviour already; this says so instead of reading an array
-     * nothing fills. */
-    function tintOf(index, fallback) {
-        return fallback;
-    }
-
     function paint(element, tint) {
         if (tint) {
             element.style.setProperty("--tint", tint);
@@ -202,7 +190,6 @@
                 other.tabIndex = on ? 0 : -1;
             });
 
-            var index = parseInt(row.dataset.sleeve, 10);
             npArt.dataset.sleeve = row.dataset.sleeve;
             npTitle.textContent = row.dataset.title;
             npArtist.textContent = row.dataset.artist;
@@ -215,7 +202,7 @@
             timeTotal.textContent = row.dataset.length;
             draw();
 
-            paint(win, tintOf(index, row.dataset.tint));
+            paint(win, row.dataset.tint);
         }
 
         list.addEventListener("click", function (event) {

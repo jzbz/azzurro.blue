@@ -104,14 +104,13 @@
     --accent-soft: #38bdf826;
 
     /* Spacing. The app names its four by what they separate — tight 4, gap 8,
-       pad 12, room 18 — and the page needs three more above them. */
+       pad 12, room 18 — and the page needs two more above them. */
     --s1: 4px;
     --s2: 8px;
     --s3: 12px;
     --s4: 18px;
     --s5: 24px;
     --s6: 32px;
-    --s7: 48px;
 
     --r-sm: 8px;
     --r-md: 12px;
@@ -513,8 +512,8 @@ a.btn, button.btn { cursor: pointer; }
 
 /* The window-wide wash: a radial of the colour taken from the sleeve, behind
    every panel, which is why the panels are translucent. `--tint` is set by
-   main.js from the pixels of the sleeve itself; with no tint it is absent and
-   this draws nothing. */
+   main.js from the sleeve's data-tint; with no tint it is absent and this
+   draws nothing. */
 .win-wash {
     position: absolute;
     inset: 0;
@@ -1125,8 +1124,7 @@ a.btn, button.btn { cursor: pointer; }
 
 /* ------------------------------------------------------------ artwork */
 
-/* One sleeve file serves the window and the colour demo below, so the swatch
-   being measured there is the artwork being shown here. */
+/* One sleeve file serves every place the artwork shows, as a CSS background. */
 .art {
     display: block;
     flex: none;
@@ -1170,14 +1168,6 @@ a.btn, button.btn { cursor: pointer; }
     background-position: 6px 8.5px, 9px 6px, 12px 7.5px, 15px 9px;
 }
 
-.stage figcaption {
-    max-width: 76ch;
-    margin: var(--s4) auto 0;
-    color: var(--faint);
-    font-size: var(--t-body);
-    text-align: center;
-}
-
 /* -------------------------------------------------------------- bands */
 
 .band { padding: 96px 0; border-top: 1px solid var(--border); }
@@ -1190,7 +1180,7 @@ a.btn, button.btn { cursor: pointer; }
     line-height: 1.14;
     letter-spacing: -0.025em;
 }
-.band .h2-ish, .h2-ish { font-size: clamp(21px, 2.4vw, 27px); }
+.h2-ish { font-size: clamp(21px, 2.4vw, 27px); }
 
 .deck {
     max-width: 68ch;
@@ -1215,15 +1205,7 @@ a.btn, button.btn { cursor: pointer; }
     gap: var(--s5);
     margin-top: var(--s6);
 }
-.card h3,
-.two-up h3 {
-    font-size: var(--t-heading);
-    font-weight: var(--w-medium);
-    letter-spacing: -0.01em;
-}
-.card p + p,
 .two-up p + p { margin-top: var(--s3); }
-.card p,
 .two-up p { color: var(--dim); font-size: var(--t-prose); line-height: 1.66; }
 .two-up .section-label + .h2-ish { margin-top: var(--s2); }
 .two-up article > h2 + p { margin-top: var(--s4); }
@@ -1273,16 +1255,6 @@ a.btn, button.btn { cursor: pointer; }
 .cmd .copy:focus-visible { opacity: 1; }
 .cmd .copy:hover { color: var(--text); background: var(--hover); }
 .cmd.is-copied .copy { opacity: 1; color: var(--accent); }
-.wire-side .section-label { margin-bottom: var(--s3); }
-.xml .s { color: var(--faint); }
-.wire-arrow .ico { width: 24px; height: 24px; }
-.swatch[data-sleeve="0"] canvas { background-image: url("images/sleeve-0.svg"); }
-.swatch[data-sleeve="1"] canvas { background-image: url("images/sleeve-1.svg"); }
-.swatch[data-sleeve="2"] canvas { background-image: url("images/sleeve-2.svg"); }
-.swatch[data-sleeve="3"] canvas { background-image: url("images/sleeve-3.svg"); }
-.swatch[data-sleeve="4"] canvas { background-image: url("images/sleeve-4.svg"); }
-.swatch[data-sleeve="5"] canvas { background-image: url("images/sleeve-5.svg"); }
-.lab-card.has-tint .lab-card-wash { opacity: 1; }
 
 .downloads { display: flex; justify-content: center; gap: var(--s3); margin-top: var(--s5); }
 
@@ -1398,7 +1370,7 @@ a.btn, button.btn { cursor: pointer; }
         --accent: #00548a;
         --accent-soft: transparent;
     }
-    .site-head, .skip, .window-section, .lab-sleeves, .cmd .copy,
+    .site-head, .skip, .window-section, .cmd .copy,
     .colophon-links { display: none; }
     .band { padding: 24px 0; break-inside: avoid; }
     a { color: inherit; text-decoration: underline; }
