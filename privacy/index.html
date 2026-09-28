@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Azzurro</title>
+<meta name="description" content="What Azzurro keeps on your computer, what it sends over your network and the internet, and what it does not do.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../assets/images/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+<link rel="canonical" href="https://azzurro.blue/privacy/">
+
+<meta name="theme-color" content="#0b0d10">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Azzurro">
+<meta property="og:title" content="Privacy — Azzurro">
+<meta property="og:description" content="What Azzurro keeps on your computer, what it sends over your network and the internet, and what it does not do.">
+<!-- Absolute on purpose, as on the front page: link scrapers fetch these
+     without page context. -->
+<meta property="og:url" content="https://azzurro.blue/privacy/">
+<meta property="og:image" content="https://azzurro.blue/assets/images/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azzurro — your music, your way. A controller for BluOS players, shown as a window with a play queue, a now-playing sleeve and a transport bar.">
+
+<link rel="preload" href="../assets/fonts/geist-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+
+<!-- The same stamp as the front page: a stored choice of light, before the
+     first paint. -->
+<script>
+(function () {
+    try {
+        if (localStorage.getItem("azzurro-theme") === "light") {
+            document.documentElement.classList.add("light");
+        }
+    } catch (e) {
+        /* No storage available. The stylesheet's dark default stands. */
+    }
+}());
+</script>
+</head>
+<body>
+
+<!-- Lucide icons, ISC licensed: the two this page uses, from the front page's
+     set. -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol viewBox="0 0 24 24" id="i-sounding"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-link"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="../" aria-label="Azzurro, home">
+      <svg class="ico ico-24" aria-hidden="true"><use href="#i-sounding"/></svg>
+      <span class="brand-word">AZZURRO</span>
+    </a>
+
+    <nav class="head-nav" aria-label="Sections">
+      <a href="#computer">Your computer</a>
+      <a href="#network">Your network</a>
+      <a href="#internet">The internet</a>
+      <a href="#player">The player</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" hidden
+              aria-pressed="false" aria-label="Dark theme">
+        <svg class="ico ico-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="btn" href="https://github.com/jzbz/azzurro">
+        GitHub<svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>
+      </a>
+      <a class="btn btn-primary" href="../#get">Get it</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Every statement on this page was checked against the app's source, at the
+     v0.1.0 tag and at master. Where the two differ, the page says which does
+     what. Anything that could not be settled from the code is either left out
+     or said no more strongly than the code supports. -->
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Privacy policy &middot; Azzurro 0.1.0 and later &middot; effective 2026-09-28</p>
+    <h1 class="hero-h1">Privacy.</h1>
+    <p class="hero-deck">
+      Azzurro has no account and sends nothing to its developer. It talks to
+      your BluOS players, downloads the cover art they point it at, and keeps
+      a few small files on your computer. This page says exactly what, where
+      and when.
+    </p>
+    <p class="negations"><span>no account</span><span>no telemetry</span><span>no analytics</span><span>no crash reports</span><span>no update check</span></p>
+  </div>
+</section>
+
+<div class="prose">
+  <div class="wrap wrap-narrow">
+
+    <!-- ------------------------------------------------------ in short -->
+    <section id="summary" aria-labelledby="summary-h">
+      <p class="section-label">In short</p>
+      <h2 id="summary-h">The short version.</h2>
+      <ul>
+        <li>
+          <strong>Nothing goes to the developer.</strong> Azzurro has no
+          account, no telemetry, no analytics, no crash reporting and no update
+          check.
+        </li>
+        <li>
+          <strong>On your computer</strong> it keeps a few plain-text files
+          &mdash; the addresses of your players, your recent searches, radio
+          stations you added by hand, how you arranged the home screen and, in
+          versions after 0.1.0, a recent track on each player &mdash; and a
+          cache of cover art. It never saves the passwords you type into a
+          player's forms, and it writes no log file.
+        </li>
+        <li>
+          <strong>On your network</strong> it broadcasts a short, fixed query,
+          then talks to your players over plain HTTP, which is not encrypted.
+          What you type for a player &mdash; searches, names, and the Wi-Fi
+          keys and music-service passwords in the player's own forms &mdash;
+          goes to the player that way.
+        </li>
+        <li>
+          <strong>On the internet</strong> it does one thing itself: it
+          downloads cover art from the addresses your players give it, usually
+          a streaming service's or a radio station's image server. That server
+          sees your IP address and which picture was asked for. The one
+          exception is a player you add by an address outside your own
+          network, which Azzurro reaches over the internet in the same plain
+          HTTP.
+        </li>
+        <li>
+          <strong>Everything else</strong> &mdash; streaming, browsing and
+          searching a service, signing in to one, firmware updates &mdash; is
+          done by the player, under its maker's and the services' own policies.
+        </li>
+      </ul>
+      <p>
+        This page covers Azzurro 0.1.0, the current release, and every version
+        after it. Where later versions behave differently from 0.1.0, it says
+        which does what. It is about the Azzurro app only: the developer tools
+        in its source repository (<code>bluosctl</code> and a stand-in player
+        for tests) are not part of any package.
+      </p>
+    </section>
+
+    <!-- ------------------------------------------------- your computer -->
+    <section id="computer" aria-labelledby="computer-h">
+      <p class="section-label">On your computer</p>
+      <h2 id="computer-h">What it keeps.</h2>
+      <p>
+        Azzurro's own code keeps its settings in one directory and a cover-art
+        cache in another, and writes nowhere else. They are ordinary files, not
+        encrypted, with your system's default permissions, so on a computer you
+        share, whether other accounts can read them depends on those defaults.
+      </p>
+
+      <h3>Settings</h3>
+      <ul class="paths">
+        <li><b>Linux</b> <span><code>~/.config/azzurro/</code>, or <code>$XDG_CONFIG_HOME/azzurro/</code> if that is set</span></li>
+        <li><b>Flatpak</b> <span><code>~/.var/app/blue.azzurro.Azzurro/config/azzurro/</code></span></li>
+        <li><b>macOS</b> <span><code>~/Library/Application Support/azzurro/</code></span></li>
+        <li><b>Windows</b> <span><code>%APPDATA%\azzurro\</code></span></li>
+      </ul>
+      <p>
+        On Windows, <code>%APPDATA%</code> is the part of your profile that
+        roams, so on a network with roaming profiles these settings can follow
+        you to other computers. The Flatpak is given no access to your files,
+        so there it cannot read or write any of them outside its own
+        directories. On macOS and Windows Azzurro is not sandboxed; that it
+        keeps to these directories is a property of its code, which is public.
+      </p>
+      <p>
+        The settings are plain text, one entry to a line, and each file is
+        rewritten whole when it changes:
+      </p>
+      <ul>
+        <li>
+          <code>players</code> &mdash; the address and port of each player
+          Azzurro has found or you added by address, written once the player
+          has answered. Addresses only: no names, models or hardware addresses.
+          At most 256. You can add an address to it by hand.
+        </li>
+        <li>
+          <code>searches</code> &mdash; your last eight searches, exactly as
+          typed, newest first; a search longer than 200 characters is not
+          saved. A search is saved when you submit it or open one of its
+          results, not while you type. Clearing your recent searches in the app
+          empties the file. In 0.1.0, a search saved a moment before you clear
+          can occasionally be written after the clear; clearing again empties
+          the file.
+        </li>
+        <li>
+          <code>stations</code> &mdash; radio streams you added by hand: the
+          stream's address and the name you gave it, up to 128 of them. The
+          address is kept exactly as you entered it, including a user name and
+          password if it contains them. The list stays here; a station's
+          address goes to a player only when you play it or save it as a
+          preset.
+        </li>
+        <li>
+          <code>screen-order</code> &mdash; your Customize Home arrangement,
+          written as the player's own names for its screens and sections.
+        </li>
+        <li>
+          <code>decoded</code> &mdash; <strong>versions after 0.1.0
+          only.</strong> One line for each player, up to 256: its address, the
+          playback quality it last reported (such as CD, hi-res, MQA or a
+          station's bitrate), its queue and the position in it, the stream's
+          address, the track's title, and the path of the file on the player's
+          side. A player's line is replaced when the player reports a playback
+          quality for another track, or another quality for the same one, so
+          the file amounts to the last track on each player Azzurro has seen
+          that reported one. For a station you added by hand, the stream's
+          address can be the one you typed, including a user name and password
+          if it contains them. 0.1.0 has no such file.
+        </li>
+      </ul>
+      <p>
+        Versions after 0.1.0 save a file by writing a copy beside it (named
+        like <code>players.12345.new</code>) and renaming it into place; if the
+        app is stopped at the wrong moment, that copy can be left behind. 0.1.0
+        writes the files in place.
+      </p>
+      <p>
+        Player names, volume, queues, favorites, presets, playlists, alarms and
+        groups are not stored: they live on the player, and Azzurro reads them
+        from it. Azzurro does not store the window's size or position either,
+        and the theme follows your system's. On macOS the system may keep the
+        window's state for the app itself, in
+        <code>~/Library/Saved Application State/blue.azzurro.Azzurro.savedState</code>.
+      </p>
+
+      <h3>Cover art</h3>
+      <ul class="paths">
+        <li><b>Linux</b> <span><code>~/.cache/azzurro/artwork/</code>, or <code>$XDG_CACHE_HOME/azzurro/artwork/</code> if that is set</span></li>
+        <li><b>Flatpak</b> <span><code>~/.var/app/blue.azzurro.Azzurro/cache/azzurro/artwork/</code></span></li>
+        <li><b>macOS</b> <span><code>~/Library/Caches/azzurro/artwork/</code></span></li>
+        <li><b>Windows</b> <span><code>%LOCALAPPDATA%\azzurro\artwork\</code></span></li>
+      </ul>
+      <p>
+        The pictures Azzurro has fetched &mdash; covers in the player list,
+        the queue and now playing, and the pictures on browse and search
+        screens &mdash; are cached exactly as downloaded, from your players and
+        from image servers on the internet. Each file is named by a hash of its
+        address, so the address itself is not kept, but together the pictures
+        show what has been played and browsed. Only JPEG, PNG and WebP images
+        are kept, up to 8&nbsp;MiB each. Nothing expires by age: the cache
+        holds at most 512 files and 256&nbsp;MiB, and the oldest are deleted to
+        stay within that, at startup and after every hundred new covers.
+      </p>
+
+      <h3>Only in memory</h3>
+      <p>
+        What the players report &mdash; what is playing, the queues, the browse
+        screens &mdash; and whatever you type into a player's forms (Wi-Fi,
+        sign-in, network shares) is held in memory while Azzurro runs, and
+        Azzurro does not write it to disk, apart from what the files and the
+        cover-art cache above keep. What your operating system may do with the
+        memory of a program that crashes is under Logs, below.
+      </p>
+
+      <h3>Logs</h3>
+      <p>
+        Azzurro writes no log file. It prints its log to standard output, where
+        you see it if you start the app from a terminal on Linux or macOS. On
+        Windows the app has no console, so its log is discarded unless its
+        output is redirected to a file. Otherwise, a desktop may keep the
+        output of the programs it starts in the system's log.
+      </p>
+      <p>
+        If Azzurro crashes, it stops and prints the reason to standard error.
+        It sends no crash report. Your operating system's own crash handling
+        may still record the crash &mdash; a macOS crash report, Windows Error
+        Reporting, or on Linux a core dump, which can hold whatever was in
+        Azzurro's memory, including what you had typed into a form &mdash; and
+        may send a report to the system's maker if you have allowed that.
+      </p>
+      <p>
+        At the default level the log can include your players' addresses; the
+        address of every page Azzurro opens in your browser; the address of a
+        player's screen that could not be read or an action on it that failed,
+        which for a search includes what you searched for; the names of
+        playlists it could not add to; the start of a player's reply that
+        could not be read or that reported an error; the path of a settings
+        file it had trouble with, which includes your home directory and so
+        usually your user name, and any line of the <code>players</code> file
+        that is not an address; and on Linux the names Azzurro registers for
+        media controls. Passwords are never logged. The <code>RUST_LOG</code>
+        environment variable changes the level.
+      </p>
+
+      <h3>Removing it all</h3>
+      <p>
+        Deleting the directories above removes everything Azzurro has stored.
+        Uninstalling may leave them in place. winget installs Azzurro as a
+        portable app, and <code>winget uninstall</code> removes the program
+        but not these directories.
+        <code>flatpak uninstall --delete-data blue.azzurro.Azzurro</code>
+        removes the Flatpak's. On macOS,
+        <code>brew uninstall --zap --cask azzurro</code> removes them too,
+        along with the window state macOS may keep. The operating system and
+        the libraries Azzurro is built on, for fonts and graphics for example,
+        may keep caches of their own.
+      </p>
+    </section>
+
+    <!-- -------------------------------------------------- your network -->
+    <section id="network" aria-labelledby="network-h">
+      <p class="section-label">On your network</p>
+      <h2 id="network-h">Finding and talking to players.</h2>
+
+      <h3>Discovery</h3>
+      <p>
+        Azzurro finds players with LSDP, the Lenbrook Service Discovery
+        Protocol that BluOS players answer, on UDP port 11430. It sends one
+        fixed, 11-byte query that asks which players are there, and what it
+        says carries nothing about you or your computer: no name, no hardware
+        address, no identifier. Like any packet, it comes from your computer's
+        address on each network, and every device on those networks can
+        receive it. The query is broadcast on every IPv4 network your computer
+        is connected to, VPN and virtual interfaces included, or to
+        255.255.255.255 if none qualifies. Discovery does not use IPv6.
+      </p>
+      <p>
+        It broadcasts only in short sweeps of seven queries over about ten
+        seconds: when it starts, when you ask it to look for players again,
+        and, in versions after 0.1.0, when it has had to reopen its discovery
+        socket after repeated errors. Between sweeps it sends no discovery
+        traffic at all and only listens. Versions after 0.1.0 look up your
+        networks afresh for every sweep. 0.1.0 looks them up once, when it
+        starts: a later sweep still goes to the networks you were on then, even
+        after you have moved to another, and a computer with no network at
+        startup broadcasts to 255.255.255.255 for the rest of the session.
+      </p>
+      <p>
+        While it runs, Azzurro listens on UDP port 11430, on all IPv4
+        interfaces, for players announcing themselves. An announcement carries
+        the player's name, model, software version, IP address and a hardware
+        identifier. Announcements for addresses outside your computer's own
+        networks are ignored, and once 256 players are followed, no more are
+        taken from announcements.
+      </p>
+      <p>
+        Azzurro itself uses no mDNS or Bonjour, SSDP or UPnP, joins no
+        multicast group, and does not scan your network or try addresses it
+        has not been given.
+      </p>
+      <p>
+        Besides the players that announce themselves, the only players Azzurro
+        contacts are the remembered ones, at startup and only those on a
+        network you are connected to at the time, and any address you type in.
+        That is an IP address, with a port if you like, never a host name, so
+        there is no DNS lookup for a player. An address you type is contacted
+        wherever it is, even outside your local network. Its only other
+        connections are for the cover art players point it at (see
+        <a href="#internet">The internet</a>). A player can name a picture's
+        host by name as well as by address, and that host can be on your own
+        network as well as on the internet.
+      </p>
+
+      <h3>Talking to a player</h3>
+      <p>
+        Everything Azzurro says to a player is plain HTTP to the player's own
+        IP address, neither encrypted nor authenticated, because that is how
+        BluOS works. It uses the player's control port (11000 unless the player
+        announces another), port 80 for the player's web pages, and whatever
+        other port on the same address the player sends it to: on the players
+        seen so far, 11001 for settings and 11004 for its library and artwork.
+        For its control, settings and web-page requests, Azzurro refuses to
+        follow a player's redirect to any other host. A request for a picture
+        is the exception: it can be redirected to another host, and Azzurro
+        may follow it (see <a href="#internet">The internet</a>).
+      </p>
+      <p>
+        <strong>Anyone who can watch the traffic on your network, or anywhere
+        along the way to a player you added from outside it, can read all of
+        it</strong>, including what you type for a player.
+      </p>
+      <p>
+        Requests carry no cookies and no User-Agent. Apart from what HTTP
+        itself requires, a generic Accept header, a Content-Type header on the
+        few requests that send a form or a setting, and a Referer header when
+        the player redirects a request to another of its own ports, the only
+        headers Azzurro adds are two BluOS version numbers and, if the player
+        has sent one, the player's own context value, echoed back to it.
+      </p>
+      <p>
+        While Azzurro runs, it keeps a request waiting on every player it
+        follows, not only the one you are looking at, so that it hears about
+        changes as they happen; when nothing changes, it asks the player to
+        answer after 100 seconds, and then asks again. If a player stops
+        answering, it tries again, backing off to once every 30 seconds. The
+        selected player's queue and home screen are read as soon as it is
+        selected (at startup, the first player to appear is selected for you)
+        and again when the player reports a change to them. Other screens are
+        read when you open them.
+      </p>
+      <p>What goes to a player:</p>
+      <ul>
+        <li>
+          what you type into the search box, sent as you type (each time you
+          pause for about a quarter of a second, not only when you finish) to
+          the search the player's current screen offers;
+        </li>
+        <li>names you give playlists and presets, and a preset's address and picture;</li>
+        <li>
+          the address of a radio station you added by hand, when you play it
+          or save it as a preset. The player fetches the stream, not Azzurro;
+        </li>
+        <li>
+          alarms you set. Opening a player's alarms and saving one also send
+          your computer's time-zone name (such as <code>Europe/Rome</code>);
+        </li>
+        <li>settings you change;</li>
+        <li>to group players, the address and port of each player joining or leaving, sent to the group's leader;</li>
+        <li>
+          the player's own forms, which Azzurro draws in its window rather than
+          in a browser: joining a Wi-Fi network (the network and its key),
+          signing in to a music service (a user name and password, for
+          example) and adding or removing a network share (the server and its
+          credentials). What you type is held in memory while the form is open,
+          sent to the player's web page on port 80 over plain HTTP, and never
+          saved by Azzurro; the player keeps the resulting login. If Azzurro
+          cannot draw a page, it opens the player's page in your browser
+          instead, and you sign in there.
+        </li>
+      </ul>
+
+      <h3>Firmware checks</h3>
+      <p>
+        Once each time it runs, for each player, Azzurro asks the player
+        &mdash; or, if asking the player fails, its group leader, naming the
+        player's address &mdash; whether new firmware is available, without
+        waiting to be asked. How the player finds out is up to the player: any
+        connection it makes to its manufacturer for that is its own, and
+        Azzurro takes no part in it. An update starts only once you confirm
+        it. Help&nbsp;&rarr; Upgrade&nbsp;Check asks the same question on
+        demand.
+      </p>
+    </section>
+
+    <!-- -------------------------------------------------- the internet -->
+    <section id="internet" aria-labelledby="internet-h">
+      <p class="section-label">On the internet</p>
+      <h2 id="internet-h">Cover art.</h2>
+      <p>
+        Apart from a player you add by an address outside your own network,
+        which Azzurro then reaches over the internet in the same plain,
+        unencrypted HTTP, the only internet connections Azzurro makes itself
+        are to download cover art. A player gives each picture as an address:
+        either a path on the player, which Azzurro fetches from the player, or
+        a full web address, usually on a streaming service's or a radio
+        station's image server, which Azzurro fetches from that server
+        directly. There is no fixed list of these servers; the services linked
+        to your player decide them.
+      </p>
+      <p>
+        That happens for the cover now playing on every player Azzurro
+        follows, since each has a picture in the player list, and for every
+        picture in the queue and on each browse or search screen Azzurro
+        loads, including rows you have not scrolled to. Pictures already in
+        the cache are normally read from it instead. So while Azzurro runs, an
+        image server can see requests that follow the track changes on any of
+        your players, and what you browse and search for.
+      </p>
+      <p>What an image server receives:</p>
+      <ul>
+        <li>your public IP address, unless you use a VPN or a proxy;</li>
+        <li>the time;</li>
+        <li>
+          the picture's address, which identifies the album, track or station
+          it belongs to. The player and the service behind it write that
+          address, not Azzurro;
+        </li>
+        <li>
+          a generic Accept header and nothing Azzurro adds of its own: no
+          cookies, no User-Agent, no identifier;
+        </li>
+        <li>
+          if it is reached by a redirect, the full address that redirected to
+          it, path and query included (with any user name, password or
+          <code>#</code>fragment removed), in a Referer header. That earlier
+          address can be one on your player, with its local IP address.
+          Azzurro follows at most four redirects for a picture, and leaves the
+          header off when going from an <code>https</code> address to an
+          <code>http</code> one.
+        </li>
+      </ul>
+      <p>
+        The server's name is looked up through your system's DNS resolver
+        (which, for a name ending in <code>.local</code>, may ask your local
+        network by mDNS) and is visible to anyone watching the connection.
+        Pictures at an <code>http://</code> address travel unencrypted.
+      </p>
+      <p>
+        HTTPS certificates are checked against your operating system's trusted
+        certificates. On Windows and macOS the operating system makes the
+        check, and it may go online to do so, for example to check whether the
+        certificate has been revoked or to fetch a certificate missing from
+        the chain. On Linux the check is made offline.
+      </p>
+      <p>
+        Azzurro honors the <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>
+        and <code>ALL_PROXY</code> environment variables, or their lower-case
+        forms. <code>HTTP_PROXY</code>, or else <code>ALL_PROXY</code>,
+        carries <code>http://</code> requests, which include every request to
+        a player; <code>HTTPS_PROXY</code>, or else <code>ALL_PROXY</code>,
+        carries <code>https://</code> ones. <code>NO_PROXY</code> exempts
+        addresses from both. Proxy settings made only in macOS or Windows
+        system settings, or in a Linux desktop's, are not used.
+      </p>
+      <p>
+        Apart from cover art and a player you add from outside your network,
+        Azzurro makes no internet connection of its own. It never contacts
+        streaming services, radio directories or the maker of your player
+        directly, beyond downloading pictures at the addresses a player gives
+        it.
+      </p>
+    </section>
+
+    <!-- -------------------------------------------------- your desktop -->
+    <section id="desktop" aria-labelledby="desktop-h">
+      <p class="section-label">On your desktop</p>
+      <h2 id="desktop-h">Other programs on your computer.</h2>
+
+      <h3>Your browser</h3>
+      <p>
+        Azzurro opens a page in your browser only when you press something that
+        asks for one: Help&nbsp;&rarr; Azzurro on the web, which is this site;
+        a track's Info link, an address the player supplies, often on someone
+        else's site; links on the player's own screens; and the player's own
+        pages that Azzurro does not draw itself, such as its diagnostics or a
+        sign-in page it cannot draw. From then on your browser, not Azzurro,
+        connects to that site.
+      </p>
+      <p>
+        Versions after 0.1.0 open only <code>http</code> and
+        <code>https</code> addresses, and a player's settings pages only if
+        they are on the player itself. 0.1.0 passes whatever address a player
+        names to your system to open, of any kind.
+      </p>
+
+      <h3>Media controls, on Linux</h3>
+      <p>
+        On Linux, each player Azzurro follows appears to your desktop as a
+        media player (MPRIS), so media keys and the desktop's media controls
+        work. That publishes on your desktop session's message bus the
+        player's name, what it is playing (title, artist, album, length and a
+        cover), whether it is playing, and its position, volume, shuffle and
+        repeat. Any program in your desktop session can read these, and can
+        play, pause, stop, skip, seek, or change the volume, shuffle or repeat,
+        as with any media player on Linux. Azzurro itself sends none of this
+        off your computer, but a program that reads it may: the desktop may
+        download the cover itself, and a tool that links your phone to your
+        computer may show what is playing on the phone.
+      </p>
+      <p>
+        Versions after 0.1.0 give the desktop the copy in Azzurro's cache when
+        there is one, as a file path that includes your home directory, and
+        otherwise only an address Azzurro would download from itself. 0.1.0
+        gives it the cover's original address, on the player or on an image
+        server.
+      </p>
+      <p>
+        On macOS and Windows Azzurro publishes nothing to the system's Now
+        Playing or media controls.
+      </p>
+
+      <h3>Clipboard and accessibility</h3>
+      <p>
+        Azzurro never reads or writes the clipboard on its own. Text fields
+        support copy, cut and paste, and that includes a password field:
+        copying or cutting from one puts the real password on your clipboard,
+        where a clipboard manager may keep it. On Linux, selecting text in a
+        field with the mouse also puts it in the primary selection, as in most
+        Linux programs, password fields included.
+      </p>
+      <p>
+        Like any accessible application, Azzurro makes the contents of its
+        window, text included, available to assistive technology such as
+        screen readers, through your system's accessibility interface. A
+        password field is marked as one, but what is typed in it is handed to
+        that interface unmasked, so software that reads the window through it
+        can read the password while the field holds it.
+      </p>
+    </section>
+
+    <!-- --------------------------------------------------- permissions -->
+    <section id="permissions" aria-labelledby="permissions-h">
+      <p class="section-label">Permissions</p>
+      <h2 id="permissions-h">What it asks the system for.</h2>
+      <ul>
+        <li>
+          <strong>Flatpak:</strong> network access, which discovery needs and
+          which covers your local network and the internet alike; the display
+          and graphics; and its own names for media controls. No access to your
+          files, and none to sound.
+        </li>
+        <li>
+          <strong>macOS:</strong> Local Network access, with the reason
+          &ldquo;Azzurro looks for BluOS players on your network.&rdquo;
+          Discovery and connections to players on your local network need
+          it.
+        </li>
+        <li>
+          <strong>Windows:</strong> the firewall may ask whether to allow
+          Azzurro, because it listens for players on UDP port 11430.
+        </li>
+      </ul>
+      <p>
+        It asks for no microphone, camera, location or contacts, and it plays
+        no sound itself.
+      </p>
+    </section>
+
+    <!-- -------------------------------------------------- does not do -->
+    <section id="not" aria-labelledby="not-h">
+      <p class="section-label">Not at all</p>
+      <h2 id="not-h">What it does not do.</h2>
+      <ul>
+        <li>
+          No Azzurro account, and no sign-in of its own to anything. The only
+          sign-ins are the player's own forms, described above.
+        </li>
+        <li>No telemetry, analytics or usage statistics, and no crash reports of its own. Nothing is sent to the developer.</li>
+        <li>No update check for itself. To update, use your package manager or download a new release.</li>
+        <li>No saved sign-ins: Azzurro writes nothing typed into a player's form to disk or to a keychain.</li>
+        <li>
+          No direct contact with streaming services, radio directories or the
+          maker of your player, beyond downloading pictures at the addresses a
+          player gives it.
+        </li>
+        <li>
+          No mDNS, SSDP or UPnP of its own, no network scanning, and nothing
+          listening on the network except the discovery socket on UDP port
+          11430.
+        </li>
+        <li>No fonts, icons or other parts of the interface fetched from anywhere: they ship inside the app.</li>
+        <li>
+          No other program started by Azzurro's own code, except your system's
+          opener for the pages described above (in 0.1.0, whatever program
+          your system uses for the kind of address a player names). On Linux
+          under Wayland, when the desktop leaves window borders to the app
+          (GNOME, for example), the windowing library Azzurro uses runs
+          <code>dbus-send</code>, <code>gsettings</code> and
+          <code>fc-match</code> to read your light or dark setting, button
+          layout and title-bar font.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ----------------------------------------------------- the player -->
+    <section id="player" aria-labelledby="player-h">
+      <p class="section-label">The player</p>
+      <h2 id="player-h">Your player is its own computer.</h2>
+      <p>
+        A BluOS player runs its maker's software and makes its own connections.
+        When you stream, browse or search a service, play a radio station, sign
+        in to a music service or check for firmware, Azzurro asks the player,
+        and the player contacts those services itself, under its own settings.
+        What it sends them and what they keep is governed by the player
+        maker's and the services' own privacy policies, not by this one.
+        Azzurro cannot see those connections.
+      </p>
+    </section>
+
+    <!-- ------------------------------------------------------ this site -->
+    <section id="website" aria-labelledby="website-h">
+      <p class="section-label">This site</p>
+      <h2 id="website-h">azzurro.blue.</h2>
+      <p>
+        This site is a set of static pages hosted on GitHub Pages. GitHub, as
+        the host, receives every visitor's request, including their IP
+        address, and its own privacy statement covers that. The site loads
+        nothing from anyone else &mdash; its fonts, styles, script and images
+        all come from azzurro.blue &mdash; and it has no analytics, no embeds
+        and no cookies.
+      </p>
+      <p>
+        If you use the light and dark switch, your choice is kept in your
+        browser's local storage, under <code>azzurro-theme</code>, and stays
+        there. The copy buttons on the front page put a command on your
+        clipboard when you press one. Links to GitHub and to jz.bz are
+        ordinary links.
+      </p>
+      <p>
+        The downloads are hosted on GitHub, and winget and Homebrew download
+        from there; installing the Flatpak bundle may have Flatpak download the
+        runtime it needs from Flathub. GitHub, the package managers and Flathub
+        have their own privacy policies.
+      </p>
+    </section>
+
+    <!-- -------------------------------------------------------- contact -->
+    <section id="contact" aria-labelledby="contact-h">
+      <p class="section-label">Contact</p>
+      <h2 id="contact-h">Questions, and changes.</h2>
+      <p>
+        Open an issue at
+        <a href="https://github.com/jzbz/azzurro/issues">github.com/jzbz/azzurro/issues</a>.
+        Issues are public, so leave out anything you would rather keep to
+        yourself. If this page is wrong about what Azzurro does, that is a bug;
+        please report it.
+      </p>
+      <p>
+        Effective 2026-09-28, for Azzurro 0.1.0 and later. When a release
+        changes anything described here, this page changes with it, and so
+        does the date.
+      </p>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap colophon-inner">
+    <div class="colophon-brand">
+      <svg class="ico ico-32" aria-hidden="true"><use href="#i-sounding"/></svg>
+      <span class="wordmark">AZZURRO</span>
+      <p>A controller for BluOS players — Bluesound, NAD and PSB.</p>
+    </div>
+
+    <nav class="colophon-links" aria-label="Elsewhere">
+      <a href="https://github.com/jzbz/azzurro">Source<svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://github.com/jzbz/azzurro/blob/master/docs/protocol.md">The protocol notes<svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://github.com/jzbz/azzurro/issues">Issues<svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="./" aria-current="page">Privacy</a>
+      <a href="https://jz.bz/">jz<svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+    </nav>
+
+    <!-- Third-party licences as on the front page: Lucide (ISC), Geist and Geo
+       (SIL Open Font License), with the notices in ../LICENSES.md and
+       ../assets/fonts/OFL.txt. Not affiliated with or endorsed by Lenbrook
+       Industries; BluOS, Bluesound, NAD and PSB are their trademarks. -->
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

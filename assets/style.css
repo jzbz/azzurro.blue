@@ -1271,6 +1271,50 @@ a.btn, button.btn { cursor: pointer; }
 .colophon-links a:hover { text-decoration: underline; }
 .colophon-links .ico { width: 13px; height: 13px; }
 
+/* ------------------------------------------------------------ the prose
+ *
+ * Long-form text, for the privacy page: the bands' column and inks, headings a
+ * step down from theirs, and the list markers the base reset takes away given
+ * back, because a list of what is kept should read as a list.
+ */
+
+.hero-deck + .negations { margin-top: var(--s5); }
+
+.prose { padding: 72px 0 96px; border-top: 1px solid var(--border); }
+.prose section + section { margin-top: 72px; }
+.prose h2 {
+    margin-top: var(--s3);
+    font-size: clamp(23px, 2.8vw, 30px);
+    font-weight: var(--w-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+.prose h3 {
+    margin-top: var(--s6);
+    font-size: var(--t-heading);
+    font-weight: var(--w-medium);
+    line-height: 1.35;
+}
+.prose p,
+.prose ul { margin-top: var(--s3); color: var(--dim); line-height: 1.7; }
+.prose ul { padding-left: 1.25em; list-style: disc; }
+.prose li + li { margin-top: var(--s2); }
+.prose li::marker { color: var(--faint); }
+.prose strong { color: var(--text); font-weight: var(--w-medium); }
+/* Paths and file names run long and have no spaces to break at. */
+.prose code { color: var(--text); overflow-wrap: anywhere; }
+
+/* Where a thing lives, one platform to a line, the name in a column of its own
+   so that a path long enough to wrap wraps under itself. */
+.prose .paths { padding-left: 0; list-style: none; }
+.prose .paths li {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 0 var(--s2);
+}
+.prose .paths li + li { margin-top: var(--s1); }
+.paths b { color: var(--text); font-weight: var(--w-medium); }
+
 /* -------------------------------------------------------------- narrow
  *
  * The window is a fixed-geometry thing — it is a desktop app, and
@@ -1300,6 +1344,8 @@ a.btn, button.btn { cursor: pointer; }
 @media (max-width: 900px) {
     .hero { padding: 56px 0 48px; }
     .band { padding: 64px 0; }
+    .prose { padding: 48px 0 64px; }
+    .prose section + section { margin-top: 56px; }
     .window-section { padding-bottom: 64px; }
     .two-up { grid-template-columns: 1fr; gap: var(--s4); }
 }
