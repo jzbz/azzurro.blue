@@ -48,11 +48,19 @@
 
 /* --------------------------------------------------------------- tokens */
 
+/* Registered so the sleeve wash smoothly cross-fades when switching tracks. */
+@property --tint {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
 /* Dark is the default for everyone, whatever the system asks for — the app's
    own theme.slint says the dark palette is the one designed first and the one
    to judge it by, and this is a page about looking at album art. The theme
    control opts out into `.light`, and that choice is remembered. */
 :root {
+    color-scheme: dark;
     /* Surfaces, back to front. Four levels rather than two: the difference
        between a panel and a row inside it has to be visible without a border
        on every row. */
@@ -62,7 +70,6 @@
     --sunken: #0e1116;
 
     --hover: #ffffff0d;
-    --pressed: #ffffff17;
     --selected: #38bdf81f;
 
     /* Glass. The app's panels are translucent rather than filled, so the
@@ -117,7 +124,6 @@
     /* Artwork rounds less than furniture does, and does not round more as it
        grows. */
     --r-art: 6px;
-    --r-art-lg: 16px;
 
     /* Type. The first six are the app's own scale, used at those exact sizes
        inside the window rebuilt below; the page's own headings step up from
@@ -136,11 +142,9 @@
     --w-medium: 600;
     --w-bold: 700;
 
-    /* Motion, as the app's three durations with a rule each. `quick` answers a
-       pointer, `settle` is content arriving from somewhere else, `ambient` is
-       the wash and anything else nobody is looking at. */
+    /* Motion, as the app's durations with a rule each. `quick` answers a
+       pointer, `ambient` is the wash and anything else nobody is looking at. */
     --quick: 120ms;
-    --settle: 220ms;
     --ambient: 600ms;
 
     /* app-window.slint sets default-font-family: "Geist"; so does the page.
@@ -156,13 +160,13 @@
 /* Chosen from the theme control only. theme.slint calls light a faithful
    inversion rather than an afterthought, and these are its values. */
 :root.light {
+    color-scheme: light;
     --bg: #f4f6f8;
     --surface: #ffffff;
     --raised: #f1f4f7;
     --sunken: #e8ecf1;
 
     --hover: #0000000a;
-    --pressed: #00000014;
     --selected: #0284c714;
 
     --glass: #ffffffd9;
@@ -183,10 +187,10 @@
        4.53:1 on the worst of them. */
     --faint: #636b78;
 
-    /* A step darker than the obvious one, because #0284c7 on white is 3.9:1 —
-       under AA for the small text that carries it. */
-    --accent: #0673ad;
-    --accent-hover: #0369a1;
+    /* Darkened slightly beyond #0673ad so inline links on --sunken (#e8ecf1)
+       and playing track titles on --backdrop-bottom (#dfe5ec) clear 4.5:1. */
+    --accent: #04699e;
+    --accent-hover: #035d8f;
     --accent-ink: #ffffff;
     --accent-soft: #0284c714;
 }
@@ -382,7 +386,7 @@ svg { display: block; }
 }
 .head-nav a:hover { color: var(--text); }
 
-.head-actions { display: flex; align-items: center; gap: var(--s2); }
+.head-actions { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
 
 /* --------------------------------------------------------------- buttons */
 
@@ -406,17 +410,17 @@ svg { display: block; }
                 border-color var(--quick) ease-out;
 }
 /* Most `.btn`s in the window rebuild are inert spans — furniture, not
-   controls — so the hand belongs only on the ones that really are one. */
+   controls — so the hand and hover response belong only on real controls. */
 a.btn, button.btn { cursor: pointer; }
-.btn:hover { background: var(--glass-raised); color: var(--text); }
+a.btn:hover, button.btn:hover { background: var(--glass-raised); color: var(--text); }
 .btn-primary {
     border-color: transparent;
     background: var(--accent);
     color: var(--accent-ink);
 }
-.btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
+a.btn-primary:hover, button.btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .btn-ghost { border-color: transparent; background: transparent; color: var(--dim); }
-.btn-ghost:hover { background: var(--hover); color: var(--text); }
+a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var(--text); }
 .btn-icon { width: 34px; padding: 0; }
 .btn-tiny { width: 22px; height: 22px; }
 .btn-tiny .ico { width: 12px; height: 12px; }
@@ -426,7 +430,6 @@ a.btn, button.btn { cursor: pointer; }
 .btn.is-active { color: var(--accent); background: var(--accent-soft); }
 .btn.is-quiet { opacity: 0.35; }
 
-#theme-toggle { cursor: pointer; }
 .ico-moon { display: none; }
 :root.light .ico-sun { display: none; }
 :root.light .ico-moon { display: block; }
@@ -523,7 +526,7 @@ a.btn, button.btn { cursor: pointer; }
         transparent 72%);
     opacity: 0;
     transition: opacity var(--ambient) ease-out,
-                background var(--ambient) ease-out;
+                --tint var(--ambient) ease-out;
     pointer-events: none;
 }
 .win.has-tint .win-wash { opacity: 1; }
@@ -770,7 +773,12 @@ a.btn, button.btn { cursor: pointer; }
 .queue-title { font-size: var(--t-title); font-weight: var(--w-medium); }
 .queue-line { margin-left: auto; color: var(--faint); font-size: var(--t-small); }
 
-.tracks { flex: 1; overflow: hidden; }
+.tracks {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
 
 .queue-band {
     display: flex;
@@ -824,6 +832,7 @@ a.btn, button.btn { cursor: pointer; }
     font-size: var(--t-small);
     text-align: right;
 }
+.track.is-live .track-time { color: var(--dim); }
 
 .badge {
     flex: none;
@@ -892,7 +901,7 @@ a.btn, button.btn { cursor: pointer; }
         transparent 60%);
     opacity: 0;
     transition: opacity var(--ambient) ease-out,
-                background var(--ambient) ease-out;
+                --tint var(--ambient) ease-out;
     pointer-events: none;
 }
 .win.has-tint .transport-wash { opacity: 1; }
@@ -913,11 +922,13 @@ a.btn, button.btn { cursor: pointer; }
 }
 .scrub-fill {
     position: relative;
+    width: 35.29%;
     height: 4px;
     border-radius: 2px;
     background: var(--accent);
     transition: width 1s linear;
 }
+.scrub-fill.is-resetting { transition: none; }
 .scrub-handle {
     position: absolute;
     right: -5px; top: -3.5px;
@@ -1065,7 +1076,6 @@ a.btn, button.btn { cursor: pointer; }
     background: var(--surface);
     box-shadow: 0 18px 44px #00000073;
 }
-.players[hidden] { display: none; }
 .players-head { display: flex; align-items: center; gap: var(--s2); padding-left: var(--s2); }
 .players-line { margin-left: auto; color: var(--faint); font-size: var(--t-micro); }
 
@@ -1180,6 +1190,7 @@ a.btn, button.btn { cursor: pointer; }
     line-height: 1.14;
     letter-spacing: -0.025em;
 }
+.band .h2-ish,
 .h2-ish { font-size: clamp(21px, 2.4vw, 27px); }
 
 .deck {
@@ -1203,14 +1214,15 @@ a.btn, button.btn { cursor: pointer; }
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--s5);
-    margin-top: var(--s6);
 }
+.band h2 + .two-up { margin-top: var(--s6); }
 .two-up p + p { margin-top: var(--s3); }
-.two-up p { color: var(--dim); font-size: var(--t-prose); line-height: 1.66; }
+.two-up p:not(.section-label) { color: var(--dim); font-size: var(--t-prose); line-height: 1.66; }
 .two-up .section-label + .h2-ish { margin-top: var(--s2); }
 .two-up article > h2 + p { margin-top: var(--s4); }
 
-.divider { height: 1px; background: var(--border); }
+.divider { height: 1px; margin-top: var(--s6); background: var(--border); }
+:root.light .band-sunken .divider { background: var(--border-strong); }
 
 /* --------------------------------------------------------- cmd blocks */
 
@@ -1226,6 +1238,7 @@ a.btn, button.btn { cursor: pointer; }
     background: var(--sunken);
     text-align: left;
 }
+:root.light .band-sunken .cmd { background: var(--bg); border-color: var(--border-strong); }
 .cmd code {
     flex: 1;
     min-width: 0;
@@ -1295,7 +1308,7 @@ a.btn, button.btn { cursor: pointer; }
     font-weight: var(--w-medium);
     line-height: 1.35;
 }
-.prose p,
+.prose p:not(.section-label),
 .prose ul { margin-top: var(--s3); color: var(--dim); line-height: 1.7; }
 .prose ul { padding-left: 1.25em; list-style: disc; }
 .prose li + li { margin-top: var(--s2); }
@@ -1331,7 +1344,7 @@ a.btn, button.btn { cursor: pointer; }
 }
 
 @media (max-width: 1000px) {
-    /* Six items do not fit beside the wordmark and the three controls. The
+    /* Five items do not fit beside the wordmark and the three controls. The
        sections are still reachable by scrolling. */
     .head-nav { display: none; }
 }
@@ -1368,8 +1381,19 @@ a.btn, button.btn { cursor: pointer; }
 @media (max-width: 560px) {
     .win-body { height: 420px; }
     .track .badge { display: none; }
+    .controls { flex: none; }
+    .control-row > span.btn,
+    .right > span.btn { display: none; }
     .chip span { display: none; }
     .players { right: var(--s3); left: var(--s3); width: auto; }
+}
+
+@media (max-width: 480px) {
+    .head-inner { gap: var(--s2); padding: 0 var(--s3); }
+    .brand-word { font-size: 17px; letter-spacing: 0.1em; }
+    .head-actions { gap: 6px; }
+    .head-actions .btn { padding: 0 10px; font-size: 12px; }
+    .head-actions .btn-icon { width: 32px; padding: 0; }
 }
 
 @media (max-width: 420px) {
@@ -1399,10 +1423,10 @@ a.btn, button.btn { cursor: pointer; }
     /* Printing is monochrome and paginated: force the light palette, drop the
        chrome that only makes sense on screen, and let the window go. */
     :root, :root.light {
+        color-scheme: light;
         --bg: #ffffff;
-        /* Redefined with the rest, or the light theme's white ink survives
-           into print and the primary buttons print white on white. */
-        --accent-ink: #ffffff;
+        /* Dark ink on white paper so primary buttons never print white on white. */
+        --accent-ink: #000000;
         --surface: #ffffff;
         --raised: #ffffff;
         --sunken: #ffffff;
@@ -1419,5 +1443,10 @@ a.btn, button.btn { cursor: pointer; }
     .site-head, .skip, .window-section, .cmd .copy,
     .colophon-links { display: none; }
     .band { padding: 24px 0; break-inside: avoid; }
+    .btn-primary {
+        border-color: var(--border-strong);
+        background: transparent;
+        color: var(--text);
+    }
     a { color: inherit; text-decoration: underline; }
 }

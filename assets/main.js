@@ -44,15 +44,14 @@
 
     /* The browser's own chrome above the page is painted from this meta tag
        and does not follow a custom property, so it is set from the palette
-       rather than written twice. */
+       rather than written twice. Initial light-mode theme-color is set in the
+       inline head script before first paint. */
     function paintChrome() {
         var meta = document.querySelector('meta[name="theme-color"]');
         if (!meta) { return; }
         meta.setAttribute("content",
             getComputedStyle(root).getPropertyValue("--bg").trim());
     }
-
-    paintChrome();
 
     var toggle = document.getElementById("theme-toggle");
     if (toggle) {
@@ -115,7 +114,10 @@
         /* The clipboard API is missing on any origin that is not secure. A
            button that is focusable, announced and inert is worse than no
            button, so it goes rather than staying as decoration. */
-        if (!navigator.clipboard) { button.remove(); return; }
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+            button.remove();
+            return;
+        }
 
         var settle = null;
 
@@ -128,6 +130,7 @@
                 window.clearTimeout(settle);
                 settle = window.setTimeout(function () {
                     block.classList.remove("is-copied");
+                    announce("");
                 }, 1200);
             }, function () {
                 announce("Could not copy. Select the command and copy it by hand.");
@@ -161,8 +164,15 @@
         var timeNow = document.getElementById("timeNow");
         var timeTotal = document.getElementById("timeTotal");
         var scrubFill = document.getElementById("scrubFill");
+        var pill = document.getElementById("playerPill");
+        var pop = document.getElementById("playersPop");
+        var popArt = pop ? pop.querySelector(".device.is-selected .art") : null;
+        var popSub = pop ? pop.querySelector(".device.is-selected .device-sub") : null;
         var elapsed = 84;
         var duration = 238;
+        var playing = true;
+        var visible = true;
+        var tickTimer = null;
 
         function seconds(text) {
             var parts = text.split(":");
@@ -175,12 +185,35 @@
             return m + ":" + (s < 10 ? "0" : "") + s;
         }
 
-        function draw() {
+        function draw(snap) {
             timeNow.textContent = clock(elapsed);
-            scrubFill.style.width = ((elapsed / duration) * 100).toFixed(2) + "%";
+            var width = ((elapsed / duration) * 100).toFixed(2) + "%";
+            if (snap) {
+                scrubFill.classList.add("is-resetting");
+                scrubFill.style.width = width;
+                void scrubFill.offsetWidth;
+                scrubFill.classList.remove("is-resetting");
+            } else {
+                scrubFill.style.width = width;
+            }
         }
 
-        draw();
+        function syncTimer() {
+            var active = playing && visible && !document.hidden && !reduced.matches;
+            if (active && !tickTimer) {
+                tickTimer = window.setInterval(function () {
+                    var next = elapsed + 1 > duration ? 0 : elapsed + 1;
+                    var wrapped = next === 0;
+                    elapsed = next;
+                    draw(wrapped);
+                }, 1000);
+            } else if (!active && tickTimer) {
+                window.clearInterval(tickTimer);
+                tickTimer = null;
+            }
+        }
+
+        draw(true);
 
         function select(row) {
             rows.forEach(function (other) {
@@ -197,10 +230,19 @@
             npBadge.textContent = badge ? badge.textContent : "";
             npBadge.hidden = !badge;
 
+            if (popArt) { popArt.dataset.sleeve = row.dataset.sleeve; }
+            if (popSub) { popSub.textContent = row.dataset.title + " — " + row.dataset.artist; }
+
             duration = seconds(row.dataset.length);
             elapsed = 0;
             timeTotal.textContent = row.dataset.length;
-            draw();
+            draw(true);
+
+            if (tickTimer) {
+                window.clearInterval(tickTimer);
+                tickTimer = null;
+            }
+            syncTimer();
 
             paint(win, row.dataset.tint);
         }
@@ -231,7 +273,6 @@
         /* The transport clock. It is the one thing on this page that moves on
            its own, so it stops for anyone who has asked for less motion, and
            when the window is off screen. */
-        var playing = true;
         var pause = document.getElementById("playPause");
 
         if (pause) {
@@ -239,25 +280,24 @@
                 playing = !playing;
                 win.classList.toggle("is-paused", !playing);
                 pause.setAttribute("aria-label", playing ? "Pause" : "Play");
+                syncTimer();
             });
         }
 
-        var visible = true;
         if (window.IntersectionObserver) {
             new IntersectionObserver(function (entries) {
                 visible = entries[0].isIntersecting;
+                syncTimer();
             }, { threshold: 0 }).observe(win);
         }
 
-        window.setInterval(function () {
-            if (reduced.matches || !playing || !visible || document.hidden) { return; }
-            elapsed = elapsed + 1 > duration ? 0 : elapsed + 1;
-            draw();
-        }, 1000);
+        document.addEventListener("visibilitychange", syncTimer);
+        if (typeof reduced.addEventListener === "function") {
+            reduced.addEventListener("change", syncTimer);
+        }
+        syncTimer();
 
         /* The player list, opening upward off the pill. */
-        var pill = document.getElementById("playerPill");
-        var pop = document.getElementById("playersPop");
 
         if (pill && pop) {
             var setOpen = function (open) {

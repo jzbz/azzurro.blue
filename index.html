@@ -19,17 +19,17 @@
 <meta property="og:description" content="A fast, native controller for Bluesound, NAD and PSB players. Your whole library, every room, on Linux, macOS and Windows.">
 <!-- Absolute on purpose: link scrapers fetch this without page context, so a
      relative path would resolve against nothing and the card would lose its
-     image. The only two places the domain is written down. -->
+     image. -->
 <meta property="og:url" content="https://azzurro.blue/">
 <meta property="og:image" content="https://azzurro.blue/assets/images/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Azzurro — your music, your way. A controller for BluOS players, shown as a window with a play queue, a now-playing sleeve and a transport bar.">
+<meta property="og:image:alt" content="Azzurro — your music, your way. A controller for BluOS players, showing the Lantern Season album sleeve and a playback progress bar on a dark tinted backdrop.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://azzurro.blue/assets/images/og.png">
-<meta name="twitter:image:alt" content="Azzurro — your music, your way. A controller for BluOS players, shown as a window with a play queue, a now-playing sleeve and a transport bar.">
+<meta name="twitter:image:alt" content="Azzurro — your music, your way. A controller for BluOS players, showing the Lantern Season album sleeve and a playback progress bar on a dark tinted backdrop.">
 
 <link rel="preload" href="assets/fonts/geist-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-semibold.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,12 +46,15 @@
     try {
         if (localStorage.getItem("azzurro-theme") === "light") {
             document.documentElement.classList.add("light");
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) { m.setAttribute("content", "#f4f6f8"); }
         }
     } catch (e) {
         /* No storage available. The stylesheet's dark default stands. */
     }
 }());
 </script>
+<script src="assets/main.js" defer></script>
 </head>
 <body>
 
@@ -170,8 +173,8 @@
      invented for this page. -->
 <section class="window-section" id="window">
   <div class="wrap-wide">
-    <h2 class="visually-hidden">The window</h2>
-    <figure class="stage">
+    <h2 class="visually-hidden" id="window-h">The window</h2>
+    <figure class="stage" aria-labelledby="window-h">
       <div class="win has-tint" id="win" style="--tint: #bd682a">
         <div class="win-wash" aria-hidden="true"></div>
 
@@ -268,10 +271,10 @@
             </div>
 
             <ul class="tracks" id="tracks" role="listbox" aria-label="Play queue (illustration)">
-              <li class="queue-band" aria-hidden="true">CURRENTLY PLAYING</li>
+              <li class="queue-band" role="presentation" aria-hidden="true">CURRENTLY PLAYING</li>
               <li class="track is-live" role="option" aria-selected="true" tabindex="0"
-                  data-index="0" data-sleeve="0" data-title="Lantern Season"
-                  data-artist="Halve Moon" data-album="Lantern Season"
+                  data-sleeve="0" data-title="Lantern Season"
+                  data-artist="Halve Moon"
                   data-tint="#bd682a" data-length="3:58">
                 <span class="art art-36" data-sleeve="0" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Lantern Season</span><span class="track-artist">Halve Moon</span></span>
@@ -279,10 +282,10 @@
                 <span class="track-menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></span>
                 <span class="track-time">3:58</span>
               </li>
-              <li class="queue-band" aria-hidden="true">UP NEXT</li>
+              <li class="queue-band" role="presentation" aria-hidden="true">UP NEXT</li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="1" data-sleeve="1" data-title="Blue Hour"
-                  data-artist="The Ninth Wave" data-album="Blue Hour"
+                  data-sleeve="1" data-title="Blue Hour"
+                  data-artist="The Ninth Wave"
                   data-tint="#2c69be" data-length="5:21">
                 <span class="art art-36" data-sleeve="1" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Blue Hour</span><span class="track-artist">The Ninth Wave</span></span>
@@ -291,8 +294,8 @@
                 <span class="track-time">5:21</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="2" data-sleeve="2" data-title="Paper Boats"
-                  data-artist="Ivo Anhalt" data-album="Paper Boats"
+                  data-sleeve="2" data-title="Paper Boats"
+                  data-artist="Ivo Anhalt"
                   data-tint="#3dbe82" data-length="4:30">
                 <span class="art art-36" data-sleeve="2" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Paper Boats</span><span class="track-artist">Ivo Anhalt</span></span>
@@ -301,8 +304,8 @@
                 <span class="track-time">4:30</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="3" data-sleeve="3" data-title="Cadence"
-                  data-artist="Marta Reyes" data-album="Cadence"
+                  data-sleeve="3" data-title="Cadence"
+                  data-artist="Marta Reyes"
                   data-tint="#be4480" data-length="4:12">
                 <span class="art art-36" data-sleeve="3" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Cadence</span><span class="track-artist">Marta Reyes</span></span>
@@ -311,8 +314,8 @@
                 <span class="track-time">4:12</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="4" data-sleeve="4" data-title="Sightlines"
-                  data-artist="Oyster Club" data-album="Sightlines"
+                  data-sleeve="4" data-title="Sightlines"
+                  data-artist="Oyster Club"
                   data-tint="#41beba" data-length="6:02">
                 <span class="art art-36" data-sleeve="4" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Sightlines</span><span class="track-artist">Oyster Club</span></span>
@@ -321,8 +324,8 @@
                 <span class="track-time">6:02</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="5" data-sleeve="5" data-title="Winter Almanac"
-                  data-artist="Field Notes" data-album="Winter Almanac"
+                  data-sleeve="5" data-title="Winter Almanac"
+                  data-artist="Field Notes"
                   data-tint="" data-length="3:44">
                 <span class="art art-36" data-sleeve="5" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Winter Almanac</span><span class="track-artist">Field Notes</span></span>
@@ -331,8 +334,8 @@
                 <span class="track-time">3:44</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="6" data-sleeve="0" data-title="Harbour Lights"
-                  data-artist="Halve Moon" data-album="Lantern Season"
+                  data-sleeve="0" data-title="Harbour Lights"
+                  data-artist="Halve Moon"
                   data-tint="#bd682a" data-length="4:41">
                 <span class="art art-36" data-sleeve="0" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Harbour Lights</span><span class="track-artist">Halve Moon</span></span>
@@ -341,8 +344,8 @@
                 <span class="track-time">4:41</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="7" data-sleeve="0" data-title="Stray Current"
-                  data-artist="Halve Moon" data-album="Lantern Season"
+                  data-sleeve="0" data-title="Stray Current"
+                  data-artist="Halve Moon"
                   data-tint="#bd682a" data-length="3:27">
                 <span class="art art-36" data-sleeve="0" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Stray Current</span><span class="track-artist">Halve Moon</span></span>
@@ -351,8 +354,8 @@
                 <span class="track-time">3:27</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="8" data-sleeve="1" data-title="Slack Water"
-                  data-artist="The Ninth Wave" data-album="Blue Hour"
+                  data-sleeve="1" data-title="Slack Water"
+                  data-artist="The Ninth Wave"
                   data-tint="#2c69be" data-length="4:58">
                 <span class="art art-36" data-sleeve="1" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Slack Water</span><span class="track-artist">The Ninth Wave</span></span>
@@ -361,8 +364,8 @@
                 <span class="track-time">4:58</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="9" data-sleeve="3" data-title="Bell Tower"
-                  data-artist="Marta Reyes" data-album="Cadence"
+                  data-sleeve="3" data-title="Bell Tower"
+                  data-artist="Marta Reyes"
                   data-tint="#be4480" data-length="5:33">
                 <span class="art art-36" data-sleeve="3" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Bell Tower</span><span class="track-artist">Marta Reyes</span></span>
@@ -371,8 +374,8 @@
                 <span class="track-time">5:33</span>
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
-                  data-index="10" data-sleeve="4" data-title="The Undertow"
-                  data-artist="Oyster Club" data-album="Sightlines"
+                  data-sleeve="4" data-title="The Undertow"
+                  data-artist="Oyster Club"
                   data-tint="#41beba" data-length="5:08">
                 <span class="art art-36" data-sleeve="4" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">The Undertow</span><span class="track-artist">Oyster Club</span></span>
@@ -423,9 +426,9 @@
 
             <div class="right">
               <button class="chip" id="playerPill" type="button" aria-expanded="false"
-                      aria-controls="playersPop" aria-label="Kitchen — choose a player">
+                      aria-controls="playersPop" aria-label="Kitchen — show players (illustration)">
                 <svg class="ico" aria-hidden="true"><use href="#i-player"/></svg>
-                <span id="playerName">Kitchen</span>
+                <span>Kitchen</span>
                 <svg class="ico ico-chev" aria-hidden="true"><use href="#i-expand"/></svg>
               </button>
 
@@ -442,7 +445,7 @@
 
           <!-- The player list hangs off the pill and opens upward, because on
                a one-speaker system a permanent list of one is furniture. -->
-          <div class="players" id="playersPop" hidden>
+          <div class="players" id="playersPop" role="region" aria-label="Players (illustration)" hidden>
             <div class="players-head">
               <span class="section-label">PLAYERS</span>
               <span class="players-line">3 found · 1 playing</span>
@@ -618,7 +621,7 @@
     <p class="section-label">GET IT</p>
     <h2>Download.</h2>
     <p class="deck">
-      Signed checksums for everything. The macOS build is notarised by Apple;
+      Signed checksums for everything. The macOS build is notarized by Apple;
       the Windows build carries its own C runtime, so it needs nothing else.
     </p>
 
@@ -638,7 +641,7 @@
     </p>
 
     <div class="cmd" data-copy="flatpak install ./azzurro-*.flatpak">
-      <code>flatpak install ./azzurro-*.flatpak</code>
+      <code tabindex="0">flatpak install ./azzurro-*.flatpak</code>
       <button class="copy" type="button" aria-label="Copy the Flatpak command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
@@ -647,7 +650,7 @@
     <p class="note">macOS, signed and stapled, so it opens on first launch:</p>
 
     <div class="cmd" data-copy="brew install --cask jzbz/tap/azzurro">
-      <code>brew install --cask jzbz/tap/azzurro</code>
+      <code tabindex="0">brew install --cask jzbz/tap/azzurro</code>
       <button class="copy" type="button" aria-label="Copy the Homebrew command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
@@ -656,7 +659,7 @@
     <p class="note">Windows, from the package manager it already has:</p>
 
     <div class="cmd" data-copy="winget install Azzurro.Azzurro">
-      <code>winget install Azzurro.Azzurro</code>
+      <code tabindex="0">winget install Azzurro.Azzurro</code>
       <button class="copy" type="button" aria-label="Copy the winget command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
@@ -670,7 +673,7 @@
     </p>
 
     <div class="cmd cmd-dim" data-copy="gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c SHA256SUMS">
-      <code>gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c SHA256SUMS</code>
+      <code tabindex="0">gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c SHA256SUMS</code>
       <button class="copy" type="button" aria-label="Copy the verification command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
@@ -684,14 +687,14 @@
     </p>
 
     <div class="cmd cmd-dim" data-copy="sudo apt-get install -y libfontconfig-dev libxkbcommon-dev">
-      <code>sudo apt-get install -y libfontconfig-dev libxkbcommon-dev</code>
+      <code tabindex="0">sudo apt-get install -y libfontconfig-dev libxkbcommon-dev</code>
       <button class="copy" type="button" aria-label="Copy the dependency command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
 
     <div class="cmd" data-copy="cargo run --bin azzurro">
-      <code>cargo run --bin azzurro</code>
+      <code tabindex="0">cargo run --bin azzurro</code>
       <button class="copy" type="button" aria-label="Copy the run command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
@@ -703,7 +706,7 @@
     </p>
 
     <div class="cmd cmd-dim" data-copy="cargo run --bin bluosctl -- discover">
-      <code>cargo run --bin bluosctl -- discover</code>
+      <code tabindex="0">cargo run --bin bluosctl -- discover</code>
       <button class="copy" type="button" aria-label="Copy the discover command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
@@ -739,6 +742,5 @@
   </div>
 </footer>
 
-<script src="assets/main.js"></script>
 </body>
 </html>
