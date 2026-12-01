@@ -168,11 +168,59 @@
         var pop = document.getElementById("playersPop");
         var popArt = pop ? pop.querySelector(".device.is-selected .art") : null;
         var popSub = pop ? pop.querySelector(".device.is-selected .device-sub") : null;
+        var npOpen = document.getElementById("npOpen");
+        var npOverlay = document.getElementById("npOverlay");
+        var npClose = document.getElementById("npClose");
+        var npStageArt = document.getElementById("npStageArt");
+        var npStageTitle = document.getElementById("npStageTitle");
+        var npStageArtist = document.getElementById("npStageArtist");
+        var npStageAlbum = document.getElementById("npStageAlbum");
+        var npStageTier = document.getElementById("npStageTier");
+        var npStageFmt = document.getElementById("npStageFmt");
+        var npUpNext = document.getElementById("npUpNext");
+        var npNextOne = document.getElementById("npNextOne");
+        var npNextTwo = document.getElementById("npNextTwo");
+        var nextRows = [null, null];
         var elapsed = 84;
         var duration = 238;
         var playing = true;
         var visible = true;
         var tickTimer = null;
+
+        function syncUpNext(row) {
+            if (!npUpNext) { return; }
+            var idx = rows.indexOf(row);
+            var first = idx >= 0 ? rows[idx + 1] || null : null;
+            var second = idx >= 0 ? rows[idx + 2] || null : null;
+            nextRows[0] = first;
+            nextRows[1] = second;
+            npUpNext.hidden = !first;
+            if (npNextOne && first) {
+                npNextOne.hidden = false;
+                npNextOne.querySelector(".np-upnext-title").textContent = first.dataset.title;
+                npNextOne.querySelector(".np-upnext-time").textContent = first.dataset.length;
+            } else if (npNextOne) {
+                npNextOne.hidden = true;
+            }
+            if (npNextTwo && second) {
+                npNextTwo.hidden = false;
+                npNextTwo.querySelector(".np-upnext-title").textContent = second.dataset.title;
+                npNextTwo.querySelector(".np-upnext-time").textContent = second.dataset.length;
+            } else if (npNextTwo) {
+                npNextTwo.hidden = true;
+            }
+        }
+
+        function syncNowPlaying(row) {
+            if (npStageArt) { npStageArt.dataset.sleeve = row.dataset.sleeve; }
+            if (npStageTitle) { npStageTitle.textContent = row.dataset.title; }
+            if (npStageArtist) { npStageArtist.textContent = row.dataset.artist; }
+            if (npStageAlbum) { npStageAlbum.textContent = row.dataset.album || ""; }
+            var badge = row.querySelector(".badge");
+            if (npStageTier) { npStageTier.textContent = badge ? badge.textContent : ""; }
+            if (npStageFmt) { npStageFmt.textContent = row.dataset.format || ""; }
+            syncUpNext(row);
+        }
 
         function seconds(text) {
             var parts = text.split(":");
@@ -232,6 +280,7 @@
 
             if (popArt) { popArt.dataset.sleeve = row.dataset.sleeve; }
             if (popSub) { popSub.textContent = row.dataset.title + " — " + row.dataset.artist; }
+            syncNowPlaying(row);
 
             duration = seconds(row.dataset.length);
             elapsed = 0;
@@ -296,6 +345,43 @@
             reduced.addEventListener("change", syncTimer);
         }
         syncTimer();
+
+        if (rows[0]) { syncNowPlaying(rows[0]); }
+
+        /* Studio Hi-Fi Now Playing overlay, toggled from the transport sleeve. */
+        if (npOpen && npOverlay) {
+            var setNowPlaying = function (open) {
+                npOverlay.hidden = !open;
+                npOpen.setAttribute("aria-expanded", String(open));
+                npOpen.setAttribute("aria-label", open ? "Close Now Playing" : "Open Now Playing");
+            };
+
+            npOpen.addEventListener("click", function () {
+                setNowPlaying(npOverlay.hidden);
+            });
+            if (npClose) {
+                npClose.addEventListener("click", function () {
+                    setNowPlaying(false);
+                    npOpen.focus();
+                });
+            }
+            if (npNextOne) {
+                npNextOne.addEventListener("click", function () {
+                    if (nextRows[0]) { select(nextRows[0]); }
+                });
+            }
+            if (npNextTwo) {
+                npNextTwo.addEventListener("click", function () {
+                    if (nextRows[1]) { select(nextRows[1]); }
+                });
+            }
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && !npOverlay.hidden) {
+                    setNowPlaying(false);
+                    npOpen.focus();
+                }
+            });
+        }
 
         /* The player list, opening upward off the pill. */
 

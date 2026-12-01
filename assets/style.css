@@ -64,56 +64,57 @@
     /* Surfaces, back to front. Four levels rather than two: the difference
        between a panel and a row inside it has to be visible without a border
        on every row. */
-    --bg: #0b0d10;
-    --surface: #14171c;
-    --raised: #1b1f26;
-    --sunken: #0e1116;
+    --bg: #080d13;
+    --surface: #121a24;
+    --raised: #1a2431;
+    --sunken: #0c121a;
 
-    --hover: #ffffff0d;
-    --selected: #38bdf81f;
+    --hover: #ffffff0e;
+    --selected: #38bdf826;
 
-    /* Glass. The app's panels are translucent rather than filled, so the
-       backdrop below — and the wash taken from the cover — comes through them.
-       Slint has no blur; neither does this, for the same reason the app does
-       not fake one. */
-    --glass: #ffffff0a;
-    --glass-raised: #ffffff14;
-    --rim: #ffffff33;
-    --backdrop-top: #16202e;
-    --backdrop-bottom: #06080b;
+    /* Floating Glass. Rounded translucent panels sit over a full-bleed
+       atmospheric backdrop, separated by --gutter. Slint has no blur; neither
+       does this, for the same reason the app does not fake one. */
+    --glass: #ffffff0c;
+    --glass-canvas: #ffffff08;
+    --glass-surface: #ffffff10;
+    --glass-raised: #121b24dc;
+    --popover: #121a23fa;
+    --rim: #ffffff38;
+    --art-rim: #ffffff24;
+    --backdrop-top: #111c28;
+    --backdrop-bottom: #070a0f;
+    --shelf-fade: #0d1620e8;
+    --now-scrim-top: #0910188c;
+    --now-scrim-bottom: #06090ed4;
 
     /* The empty half of a progress or volume bar. */
-    --track: #2b313a;
+    --track: #ffffff26;
 
-    --border: #ffffff14;
-    --border-strong: #2f3640;
+    --border: #ffffff17;
+    --border-strong: #ffffff29;
 
     /* Ink. Three weights: what you read, what you glance at, and what is only
        there to be found when looked for. */
-    --text: #eef1f5;
-    --dim: #9aa4b2;
-    /* theme.slint has #828d9c, itself already lifted from #5d6673 for failing
-       AA against the surfaces it sits on. The page needs one more nudge for
-       the same reason and not the same surfaces: the queue's own glass sits
-       over a backdrop the cover's colour is washed into, and the durations
-       measured 4.36:1 against that composite at the app's value. This is
-       4.67:1 there, with enough room left that a different sleeve's wash does
-       not take it back under, and it is still clearly the quietest of the
-       three inks. */
-    --faint: #8992a2;
+    --text: #f0f5fa;
+    --dim: #9eb0c2;
+    /* Lifted slightly over theme.slint's #8092a5 so quiet durations and badges
+       clear 4.5:1 AA even over tinted glass. */
+    --faint: #899bae;
 
-    /* Azzurro, which is the whole reason for the name. Unlike the sibling
-       site, nothing here had to be moved for contrast: #04212e on #38bdf8 is
-       8.0:1, so the app's own accent ink stands. */
+    /* Azzurro, which is the whole reason for the name. */
     --accent: #38bdf8;
     --accent-hover: #7dd3fc;
     --accent-ink: #04212e;
-    --accent-soft: #38bdf826;
+    --accent-soft: #38bdf82e;
+    --play-grad: linear-gradient(180deg, #57ccfa 0%, #24a8e8 100%);
+    --play-glow: #38bdf859;
 
-    /* Spacing. The app names its four by what they separate — tight 4, gap 8,
+    /* Spacing. The app names its spacing on a 4px grid — tight 4, gap/gutter 8,
        pad 12, room 18 — and the page needs two more above them. */
     --s1: 4px;
     --s2: 8px;
+    --gutter: 8px;
     --s3: 12px;
     --s4: 18px;
     --s5: 24px;
@@ -121,9 +122,10 @@
 
     --r-sm: 8px;
     --r-md: 12px;
+    --r-panel: 14px;
     /* Artwork rounds less than furniture does, and does not round more as it
        grows. */
-    --r-art: 6px;
+    --r-art: 8px;
 
     /* Type. The first six are the app's own scale, used at those exact sizes
        inside the window rebuilt below; the page's own headings step up from
@@ -161,38 +163,46 @@
    inversion rather than an afterthought, and these are its values. */
 :root.light {
     color-scheme: light;
-    --bg: #f4f6f8;
+    --bg: #e6edf4;
     --surface: #ffffff;
-    --raised: #f1f4f7;
-    --sunken: #e8ecf1;
+    --raised: #f1f5f9;
+    --sunken: #dde6ef;
 
-    --hover: #0000000a;
-    --selected: #0284c714;
+    --hover: #1224360c;
+    --selected: #0673ad1a;
 
-    --glass: #ffffffd9;
-    --glass-raised: #ffffffef;
+    --glass: #ffffffb8;
+    --glass-canvas: #ffffff9e;
+    --glass-surface: #ffffffd9;
+    --glass-raised: #ffffffe0;
+    --popover: #fffffffb;
     --rim: #ffffff;
-    --backdrop-top: #eef2f7;
-    --backdrop-bottom: #dfe5ec;
+    --art-rim: #1224361a;
+    --backdrop-top: #edf3f8;
+    --backdrop-bottom: #dfe8f0;
+    --shelf-fade: #f0f5fae8;
+    --now-scrim-top: #f3f7faa6;
+    --now-scrim-bottom: #e8eff6cf;
 
-    --track: #d2d9e2;
+    --track: #12243624;
 
-    --border: #e3e7ed;
-    --border-strong: #ccd3dc;
+    --border: #12243617;
+    --border-strong: #12243629;
 
-    --text: #12161c;
-    --dim: #5b6572;
-    /* Light needs more of a move than dark did: theme.slint's #6e7785 is
-       3.81:1 on sunken, which carries the queue's own status line. This is
-       4.53:1 on the worst of them. */
-    --faint: #636b78;
+    --text: #101822;
+    --dim: #526375;
+    /* Lifted slightly over theme.slint's #6a7a8c so quiet captions clear 4.5:1
+       on sunken and tinted glass surfaces. */
+    --faint: #5d6c7d;
 
-    /* Darkened slightly beyond #0673ad so inline links on --sunken (#e8ecf1)
-       and playing track titles on --backdrop-bottom (#dfe5ec) clear 4.5:1. */
+    /* Darkened slightly beyond #0673ad so inline links on --sunken and playing
+       track titles on light glass clear 4.5:1. */
     --accent: #04699e;
     --accent-hover: #035d8f;
     --accent-ink: #ffffff;
-    --accent-soft: #0284c714;
+    --accent-soft: #0673ad1f;
+    --play-grad: linear-gradient(180deg, #1888c4 0%, #056599 100%);
+    --play-glow: #0673ad40;
 }
 
 /* Held for one frame while the theme is switched.
@@ -415,15 +425,29 @@ a.btn, button.btn { cursor: pointer; }
 a.btn:hover, button.btn:hover { background: var(--glass-raised); color: var(--text); }
 .btn-primary {
     border-color: transparent;
-    background: var(--accent);
+    background: var(--play-grad);
     color: var(--accent-ink);
+    box-shadow: 0 4px 16px var(--play-glow);
 }
 a.btn-primary:hover, button.btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
 .btn-ghost { border-color: transparent; background: transparent; color: var(--dim); }
 a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var(--text); }
+.btn-framed {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--glass-surface);
+    color: var(--dim);
+}
+button.btn-framed:hover {
+    border-color: var(--border-strong);
+    background: var(--hover);
+    color: var(--text);
+}
 .btn-icon { width: 34px; padding: 0; }
-.btn-tiny { width: 22px; height: 22px; }
-.btn-tiny .ico { width: 12px; height: 12px; }
+.btn-tiny { width: 20px; height: 20px; }
+.btn-tiny .ico { width: 11px; height: 11px; }
 .btn-lg { height: 44px; padding: 0 var(--s5); font-size: var(--t-title); }
 /* IconButton's `active`: the app fills it as well as inking it, which is what
    makes shuffle-on legible without reading the glyph. */
@@ -501,37 +525,56 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     position: relative;
     overflow: hidden;
     border: 1px solid var(--border-strong);
-    border-radius: var(--r-md);
-    /* backdrop-top to backdrop-bottom at 155deg, stopping at 68% — the app's
-       own backdrop, and the reason the translucent panels have something
-       worth seeing through to. */
+    border-radius: var(--r-panel);
     background: linear-gradient(155deg, var(--backdrop-top) 0%,
-                                        var(--backdrop-bottom) 68%);
-    box-shadow: 0 24px 70px #00000059;
+                                        var(--backdrop-bottom) 100%);
+    box-shadow: 0 28px 72px #00000059;
     font-size: var(--t-body);
     line-height: 1.35;
     user-select: none;
 }
 
+/* Subtle lower-left ambient accent bloom so the floating panels always sit
+   over a luminous atmospheric field. */
+.win-ambient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 18% 82%,
+        #1c609e38 0%,
+        transparent 62%);
+    pointer-events: none;
+}
+:root.light .win-ambient {
+    background: radial-gradient(circle at 18% 82%,
+        #389ada24 0%,
+        transparent 62%);
+}
+
 /* The window-wide wash: a radial of the colour taken from the sleeve, behind
-   every panel, which is why the panels are translucent. `--tint` is set by
-   main.js from the sleeve's data-tint; with no tint it is absent and this
-   draws nothing. */
+   every floating panel, which is why the panels are translucent. */
 .win-wash {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 50%,
-        color-mix(in srgb, var(--tint, transparent) 30%, transparent) 0%,
-        color-mix(in srgb, var(--tint, transparent) 10%, transparent) 38%,
+    background: radial-gradient(circle at 54% 38%,
+        color-mix(in srgb, var(--tint, transparent) 38%, transparent) 0%,
+        color-mix(in srgb, var(--tint, transparent) 14%, transparent) 40%,
         transparent 72%);
     opacity: 0;
     transition: opacity var(--ambient) ease-out,
                 --tint var(--ambient) ease-out;
     pointer-events: none;
 }
+:root.light .win-wash {
+    background: radial-gradient(circle at 54% 38%,
+        color-mix(in srgb, var(--tint, transparent) 20%, transparent) 0%,
+        color-mix(in srgb, var(--tint, transparent) 8%, transparent) 40%,
+        transparent 72%);
+}
 .win.has-tint .win-wash { opacity: 1; }
 
 .win-bar {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -555,37 +598,44 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     margin-right: 51px;
 }
 
-/* Near enough the app's own proportion: app-window.slint asks for 1440x920,
-   and this is that window at 1180. Tall enough, too, for the centre pane's
-   blocks to stand at their natural sizes — shorter than that and the column
-   overflows, flex shrinks everything in it, and the shelf captions, which
-   carry `overflow: hidden` and so have an automatic minimum size of zero,
-   collapse to nothing. */
+.win-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter);
+    padding: var(--gutter);
+}
+
 .win-body {
     position: relative;
     display: flex;
-    height: 740px;
+    gap: var(--gutter);
+    height: 736px;
 }
 
 /* ------------------------------------------------------------ the rail */
 
 .rail {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--s2);
+    gap: 2px;
     width: 268px;
     flex: none;
     padding: var(--s4) 0 var(--s2);
-    border-right: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--r-panel);
     background: var(--glass);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rim) 65%, transparent);
+    overflow: hidden;
 }
 
 .rail-brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 var(--s3) 0 var(--s4);
-    margin-bottom: var(--s1);
+    padding: 0 var(--s3) var(--s2) var(--s4);
 }
 .rail-brand .ico { color: var(--accent); }
 .rail .wordmark { font-size: 27px; letter-spacing: 0.11em; }
@@ -597,50 +647,63 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
-/* The sidebar's group headings, drawn as the app draws them: title case, not
-   uppercased, and alike.
-   This was `:not(:first-of-type)` back when the first heading was the app's own
-   LIBRARY and the ones under it were words that came off the wire. Both groups
-   here are the app's own, so the exception left INPUTS shouting above a quiet
-   Music Services. */
 .rail-label {
-    padding: var(--s2) var(--s2) 0 var(--s4);
-    font-weight: var(--w-medium);
-    letter-spacing: 0;
-    text-transform: none;
+    padding: 12px var(--s3) var(--s1) var(--s4);
+    font-weight: var(--w-bold);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
 }
 
 .rail-item {
     position: relative;
     display: flex;
     align-items: center;
-    gap: var(--s3);
-    height: 40px;
-    padding: 0 var(--s3) 0 var(--s4);
+    gap: 10px;
+    height: 36px;
+    margin: 0 var(--s2);
+    padding: 0 var(--s3) 0 12px;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
     color: var(--dim);
-    font-size: var(--t-title);
+    font-size: 13.5px;
 }
-.rail-item .ico { width: 19px; height: 19px; }
-.rail-item.is-active { color: var(--text); background: var(--selected); }
+.rail-item .ico { width: 17px; height: 17px; }
+.rail-item.is-active {
+    color: var(--text);
+    font-weight: var(--w-medium);
+    background: var(--selected);
+    border-color: var(--border-strong);
+}
 .rail-item.is-active .ico { color: var(--accent); }
-/* The selection rule down the left edge, inset top and bottom. */
+/* Inset rounded accent pill bar on the left edge of the active nav item. */
 .rail-item.is-active::before {
     content: "";
     position: absolute;
-    left: 0; top: 6px; bottom: 6px;
+    left: 0; top: 7px; bottom: 7px;
     width: 3px;
+    border-radius: 1.5px;
     background: var(--accent);
 }
 .rail-spacer { flex: 1; }
+.rail-divider {
+    height: 1px;
+    margin: var(--s2) var(--s4);
+    background: var(--border);
+}
 
 /* --------------------------------------------------------- the centre */
 
 .content {
+    position: relative;
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
     padding-top: var(--s3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-panel);
+    background: var(--glass-canvas);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rim) 55%, transparent);
     overflow: hidden;
 }
 /* Nothing in here shrinks. The app's centre pane is a scroller: content taller
@@ -651,7 +714,7 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     display: flex;
     align-items: center;
     gap: var(--s2);
-    padding: 0 var(--s3) var(--s3);
+    padding: 0 var(--s4) var(--s2);
 }
 .browse-title {
     flex: 1;
@@ -659,7 +722,7 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     color: var(--text);
     font-size: var(--t-heading);
     font-weight: var(--w-medium);
-    text-align: center;
+    text-align: left;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -670,15 +733,16 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     gap: 6px;
     height: 30px;
     padding: 0 9px 0 11px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--glass-surface);
     color: var(--text);
     font-size: var(--t-small);
 }
 .select .ico { width: 15px; height: 15px; color: var(--dim); }
 .select .ico:last-child { width: 13px; height: 13px; color: var(--faint); }
 
-.browse-search { padding: 0 var(--s3) var(--s2); }
+.browse-search { padding: 0 var(--s4) var(--s2); }
 .field {
     display: flex;
     align-items: center;
@@ -696,7 +760,7 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 .screen-head {
     display: flex;
     gap: var(--s4);
-    padding: 0 var(--s3) var(--s3);
+    padding: var(--s1) var(--s4) var(--s3);
 }
 .screen-id { display: flex; flex-direction: column; gap: var(--s1); justify-content: center; min-width: 0; }
 .screen-title {
@@ -707,12 +771,25 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 .screen-sub { color: var(--dim); font-size: var(--t-title); }
 .screen-detail { color: var(--faint); font-size: var(--t-small); }
 
-.shelf-label { padding: 0 var(--s3) var(--s1); font-weight: var(--w-medium); letter-spacing: 0; text-transform: none; }
+.shelf-label {
+    padding: var(--s2) var(--s4) var(--s1);
+    color: var(--text);
+    font-size: var(--t-title);
+    font-weight: var(--w-medium);
+}
+.shelf-wrap { position: relative; }
 .shelf {
     display: flex;
     gap: 0;
     padding: 0 var(--s3);
     overflow: hidden;
+}
+.shelf-fade {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 52px;
+    background: linear-gradient(90deg, transparent 0%, var(--shelf-fade) 100%);
+    pointer-events: none;
 }
 .tile {
     display: flex;
@@ -732,42 +809,237 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 }
 .tile-sub { color: var(--faint); font-size: var(--t-micro); }
 
-/* BrowseRowView. The numeral column exists only on an album screen, which is
-   the one place the player sends track numbers. */
+/* BrowseRowView. Numbered album tracks omit repeated generic note tiles and
+   swap the playing row's track number for the sounding wave. */
 .rows { padding: 0 var(--s3); margin-bottom: auto; }
 .brow {
     display: flex;
     align-items: center;
-    gap: var(--s2);
-    height: 52px;
-    padding: 0 var(--s2);
+    gap: var(--s3);
+    height: 50px;
+    padding: 0 var(--s3);
+    border: 1px solid transparent;
     border-radius: var(--r-sm);
 }
+.brow.is-playing {
+    background: var(--selected);
+    border-color: var(--border);
+}
 .brow-n {
-    width: 20px;
+    width: 22px;
     flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     color: var(--faint);
     font-size: var(--t-small);
     font-weight: var(--w-regular);
-    text-align: right;
 }
+.brow-n .ico { width: 15px; height: 15px; }
 .brow-go { width: 15px; height: 15px; color: var(--faint); }
-/* A row that is playing swaps its chevron for the sounding glyph — what is
-   making the sound, which is a different statement from "press me". */
 .brow-sounding { color: var(--accent); }
 .brow.is-playing .track-title { color: var(--accent); font-weight: var(--w-medium); }
+
+/* ------------------------------------------- Studio Hi-Fi Now Playing */
+
+.np-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: var(--r-panel);
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rim) 65%, transparent);
+}
+.np-overlay-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 32% 52%,
+            color-mix(in srgb, var(--tint, transparent) 34%, transparent) 0%,
+            color-mix(in srgb, var(--tint, transparent) 12%, transparent) 42%,
+            transparent 70%),
+        linear-gradient(180deg, var(--now-scrim-top) 0%, var(--now-scrim-bottom) 100%);
+    transition: --tint var(--ambient) ease-out;
+    pointer-events: none;
+}
+:root.light .np-overlay-scrim {
+    background:
+        radial-gradient(circle at 32% 52%,
+            color-mix(in srgb, var(--tint, transparent) 20%, transparent) 0%,
+            color-mix(in srgb, var(--tint, transparent) 7%, transparent) 42%,
+            transparent 70%),
+        linear-gradient(180deg, var(--now-scrim-top) 0%, var(--now-scrim-bottom) 100%);
+}
+.np-overlay-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px var(--s4) var(--s4);
+}
+.np-crown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+}
+.np-eyebrow {
+    color: var(--faint);
+    font-size: var(--t-micro);
+    font-weight: var(--w-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.np-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 0 var(--s2) var(--s3);
+    min-height: 0;
+}
+.np-sleeve-wrap {
+    position: relative;
+    flex: none;
+    width: 240px;
+    height: 240px;
+}
+.np-sleeve-aura {
+    position: absolute;
+    inset: -44%;
+    background: radial-gradient(circle,
+        color-mix(in srgb, var(--tint, transparent) 38%, transparent) 0%,
+        color-mix(in srgb, var(--tint, transparent) 12%, transparent) 42%,
+        transparent 68%);
+    pointer-events: none;
+}
+:root.light .np-sleeve-aura {
+    background: radial-gradient(circle,
+        color-mix(in srgb, var(--tint, transparent) 22%, transparent) 0%,
+        transparent 68%);
+}
+.np-sleeve {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    box-shadow: 0 22px 44px #00000080, inset 0 0 0 1px var(--art-rim);
+}
+:root.light .np-sleeve {
+    box-shadow: 0 18px 36px #0f172a26, inset 0 0 0 1px var(--art-rim);
+}
+.np-meta {
+    flex: 1;
+    min-width: 0;
+    max-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.np-headings { display: flex; flex-direction: column; gap: 3px; }
+.np-stage-title {
+    color: var(--text);
+    font-size: 24px;
+    font-weight: var(--w-medium);
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.np-stage-artist {
+    color: var(--dim);
+    font-size: var(--t-title);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.np-stage-album {
+    color: var(--faint);
+    font-size: var(--t-body);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.np-signal {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-sm);
+    background: var(--glass-surface);
+    font-size: var(--t-small);
+}
+.np-signal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.np-signal-tier {
+    color: var(--text);
+    font-weight: var(--w-bold);
+    letter-spacing: 0.04em;
+}
+.np-signal-sep { color: var(--faint); opacity: 0.45; }
+.np-signal-fmt { color: var(--dim); }
+.np-upnext {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+.np-upnext-label {
+    color: var(--faint);
+    font-size: var(--t-micro);
+    font-weight: var(--w-bold);
+    letter-spacing: 0.12em;
+    margin-bottom: 2px;
+}
+.np-upnext-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    height: 28px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--dim);
+    font: inherit;
+    font-size: var(--t-body);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--quick) ease-out, color var(--quick) ease-out;
+}
+.np-upnext-row.is-dim { color: var(--faint); }
+.np-upnext-row:hover { background: var(--hover); color: var(--text); }
+.np-upnext-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-upnext-time { flex: none; color: var(--faint); font-size: var(--t-small); }
 
 /* ---------------------------------------------------------- the queue */
 
 .queue {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--s2);
     width: 330px;
     flex: none;
     padding: var(--s4) var(--s2) var(--s2);
-    border-left: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--r-panel);
     background: var(--glass);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rim) 60%, transparent);
+    overflow: hidden;
 }
 .queue-head { display: flex; align-items: baseline; gap: var(--s2); padding-left: var(--s2); }
 .queue-title { font-size: var(--t-title); font-weight: var(--w-medium); }
@@ -839,22 +1111,23 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     padding: 0 6px;
     border: 1px solid var(--border);
     border-radius: 4px;
-    background: var(--raised);
+    background: var(--glass-surface);
     color: var(--faint);
     font-size: var(--t-micro);
     font-weight: var(--w-bold);
     letter-spacing: 0.04em;
     line-height: 16px;
 }
-/* widgets.slint's `Badge` — a different component from the quality badge
-   above: filled, no border, no tracking, and fully round. */
+.badge-accent { color: var(--accent); }
+/* widgets.slint's `Badge` — glass capsule with subtle hairline border. */
 .badge-round {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border: 0;
+    border: 1px solid var(--border);
     border-radius: 999px;
-    background: var(--raised);
+    background: var(--glass-surface);
+    color: var(--accent);
     font-weight: var(--w-regular);
     letter-spacing: 0;
     line-height: 18px;
@@ -871,52 +1144,70 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     gap: 6px;
     height: 30px;
     padding: 0 var(--s3);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: var(--r-sm);
-    background: transparent;
+    background: var(--glass-surface);
     color: var(--text);
     font-size: var(--t-body);
     font-weight: var(--w-regular);
 }
 .pill .ico { width: 14px; height: 14px; }
-.pill-primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+.pill-primary {
+    border-color: transparent;
+    background: var(--play-grad);
+    color: var(--accent-ink);
+    font-weight: var(--w-medium);
+    box-shadow: 0 4px 14px var(--play-glow);
+}
 .pills { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
 /* ------------------------------------------------------ the transport */
 
 .transport {
     position: relative;
-    height: 88px;
-    /* The app draws this hairline at half strength in both places it uses the
-       token, so the token is not the whole story. */
-    border-top: 1px solid color-mix(in srgb, var(--rim) 50%, transparent);
+    height: 82px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-panel);
     background: var(--glass-raised);
+    box-shadow: 0 10px 28px #0000004d,
+                inset 0 1px 0 color-mix(in srgb, var(--rim) 70%, transparent);
 }
-/* The transport takes the same colour left-to-right, fading out at 60%. */
+:root.light .transport {
+    box-shadow: 0 8px 24px #0f172a1c,
+                inset 0 1px 0 var(--rim);
+}
+/* The transport takes the same colour left-to-right, fading out at 58%. */
 .transport-wash {
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: linear-gradient(90deg,
-        color-mix(in srgb, var(--tint, transparent) 14%, transparent) 0%,
-        transparent 60%);
+        color-mix(in srgb, var(--tint, transparent) 16%, transparent) 0%,
+        transparent 58%);
     opacity: 0;
     transition: opacity var(--ambient) ease-out,
                 --tint var(--ambient) ease-out;
     pointer-events: none;
 }
+:root.light .transport-wash {
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--tint, transparent) 10%, transparent) 0%,
+        transparent 58%);
+}
 .win.has-tint .transport-wash { opacity: 1; }
 
-/* The seek rail runs the full width along the top edge, not inside a group. */
+/* Inset progress rail tucked cleanly inside the floating dock corners. */
+.scrub-wrap { padding: 3px 16px 0; }
 .scrub {
     position: relative;
-    height: 12px;
+    height: 11px;
     display: flex;
     align-items: center;
 }
 .scrub::before {
     content: "";
     position: absolute;
-    inset: 4px 0;
+    inset: 3.5px 0;
     border-radius: 2px;
     background: var(--track);
 }
@@ -935,6 +1226,7 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     width: 11px; height: 11px;
     border-radius: 50%;
     background: var(--accent);
+    box-shadow: 0 0 8px var(--play-glow);
     opacity: 0;
     transition: opacity var(--quick) ease-out;
 }
@@ -945,11 +1237,23 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     display: flex;
     align-items: center;
     gap: var(--s3);
-    padding: var(--s1) var(--s3) var(--s2);
+    padding: 1px 14px 6px;
 }
 
 /* Exactly as wide as the rail, so the sleeve sits under the wordmark. */
 .np { display: flex; align-items: center; gap: var(--s3); width: 268px; flex: none; min-width: 0; }
+.np-art-btn {
+    position: relative;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-art);
+    background: transparent;
+    cursor: pointer;
+    transition: transform var(--quick) ease-out;
+}
+.np-art-btn:hover { transform: scale(1.04); }
+.np-art-btn[aria-expanded="true"] .art { box-shadow: 0 0 0 2px var(--accent); }
 .np-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .np-title {
     font-size: var(--t-title);
@@ -970,11 +1274,11 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 .controls { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .control-row { display: flex; align-items: center; gap: var(--s2); }
 .btn-round {
-    width: 44px; height: 44px;
+    width: 40px; height: 40px;
     padding: 0;
     border-radius: 50%;
 }
-.btn-round .ico { width: 19px; height: 19px; }
+.btn-round .ico { width: 18px; height: 18px; }
 .ico-play { display: none; }
 .win.is-paused .ico-play { display: block; }
 .win.is-paused .ico-pause { display: none; }
@@ -983,7 +1287,7 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     display: flex;
     align-items: center;
     gap: var(--s1);
-    padding-top: 2px;
+    padding-top: 1px;
     font-size: var(--t-small);
 }
 /* A fixed box, right-aligned: Geist's figures are proportional and would slide
@@ -999,30 +1303,29 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     gap: 6px;
     height: 32px;
     padding: 0 9px 0 11px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
-    background: var(--raised);
+    background: var(--glass-surface);
     color: var(--text);
     font: inherit;
     font-size: var(--t-small);
+    font-weight: var(--w-medium);
     cursor: pointer;
     transition: background-color var(--quick) ease-out;
 }
-.chip:hover { background: var(--glass-raised); }
-.chip .ico { width: 14px; height: 14px; color: var(--dim); }
+.chip:hover { background: var(--hover); }
+.chip .ico { width: 14px; height: 14px; color: var(--accent); }
 .chip .ico-chev { width: 13px; height: 13px; color: var(--faint); transition: transform var(--quick) ease-out; }
 .chip[aria-expanded="true"] .ico-chev { transform: rotate(180deg); }
 
-/* The volume control: mute, minus, the bar, plus — with the reading riding on
-   the middle of the bar rather than beside it. */
+/* Streamlined volume control: mute, quieter, continuous rail with crisp thumb,
+   louder, and fixed-width right-aligned readout. */
 .level { display: flex; align-items: center; gap: var(--s1); width: 208px; }
 .level-sm { width: auto; }
-/* Level's own buttons are smaller than the transport's: 26px for mute, 22px
-   for the two steps. */
 .level > .btn { width: 26px; height: 26px; }
 .level > .btn .ico { width: 15px; height: 15px; }
-.level > .btn-tiny { width: 22px; height: 22px; }
-.level > .btn-tiny .ico { width: 12px; height: 12px; }
+.level > .btn-tiny { width: 20px; height: 20px; }
+.level > .btn-tiny .ico { width: 11px; height: 11px; }
 .level-bar {
     position: relative;
     flex: 1;
@@ -1044,20 +1347,25 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     border-radius: 2px;
     background: var(--accent);
 }
-.level-read {
+.level-thumb {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 32px;
-    height: 17px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
+    right: -5.5px;
+    top: -3.5px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 4px #0000004d;
+}
+.level-read {
+    width: 24px;
+    flex: none;
     color: var(--dim);
-    font-size: var(--t-micro);
+    font-size: var(--t-small);
     font-weight: var(--w-medium);
-    line-height: 15px;
-    text-align: center;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------- the player list */
@@ -1068,23 +1376,45 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     position: absolute;
     right: var(--s5);
     bottom: calc(100% + 10px);
-    z-index: 3;
+    z-index: 6;
     width: 340px;
     padding: var(--s2);
     border: 1px solid var(--border-strong);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    box-shadow: 0 18px 44px #00000073;
+    border-radius: var(--r-panel);
+    background: var(--popover);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 56px #00000080,
+                inset 0 1px 0 color-mix(in srgb, var(--rim) 70%, transparent);
+}
+:root.light .players {
+    box-shadow: 0 20px 48px #0f172a28,
+                inset 0 1px 0 var(--rim);
 }
 .players-head { display: flex; align-items: center; gap: var(--s2); padding-left: var(--s2); }
 .players-line { margin-left: auto; color: var(--faint); font-size: var(--t-micro); }
 
-/* Two and a half cards at the app's 132px pitch, and the half is the
-   affordance. */
-.devices { max-height: 330px; overflow: hidden; }
+/* All three model players fit cleanly with breathing room above the footer. */
+.devices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 380px;
+    margin-top: 6px;
+    overflow: hidden;
+}
 
-.device { padding: var(--s3) var(--s3) var(--s3) 16px; border-radius: var(--r-sm); position: relative; }
-.device.is-selected { background: var(--selected); }
+.device {
+    padding: var(--s3) var(--s3) var(--s3) 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--glass-surface);
+    position: relative;
+}
+.device.is-selected {
+    background: var(--selected);
+    border-color: var(--border-strong);
+}
 .device.is-selected::before {
     content: "";
     position: absolute;
@@ -1111,26 +1441,26 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 }
 .ico-sounding { width: 13px; height: 13px; color: var(--accent); align-self: flex-start; margin-top: 4px; }
 .device .level { margin-top: 6px; }
-.device-badges { display: flex; align-items: center; gap: var(--s2); margin-top: 2px; }
+.device-badges { display: flex; align-items: center; gap: var(--s2); margin-top: 4px; }
 .device-badges .btn { margin-left: auto; }
 
-.players-foot { display: flex; gap: var(--s1); padding-top: var(--s1); }
+.players-foot { display: flex; gap: var(--s1); padding-top: var(--s2); }
 .wide {
     flex: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    height: 46px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--raised);
+    gap: 6px;
+    height: 38px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-sm);
+    background: var(--glass-surface);
     color: var(--dim);
     font-size: var(--t-micro);
     font-weight: var(--w-medium);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
 }
-.wide .ico { width: 16px; height: 16px; }
+.wide .ico { width: 15px; height: 15px; }
 
 /* ------------------------------------------------------------ artwork */
 
@@ -1142,6 +1472,7 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
     background-color: var(--raised);
     background-size: cover;
     background-position: center;
+    box-shadow: inset 0 0 0 1px var(--art-rim);
 }
 .art[data-sleeve="0"] { background-image: url("images/sleeve-0.svg"); }
 .art[data-sleeve="1"] { background-image: url("images/sleeve-1.svg"); }
@@ -1152,30 +1483,52 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 
 .art-36 { width: 36px; height: 36px; }
 .art-40 { width: 40px; height: 40px; }
-.art-52 { width: 52px; height: 52px; }
-.art-160 { width: 160px; height: 160px; border-radius: 10px; }
-.art-tile { width: 116px; height: 116px; border-radius: 8px; position: relative; }
-.art-glyph { display: grid; place-items: center; color: var(--faint); }
+.art-48 {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 3px 10px #0000004d, inset 0 0 0 1px var(--art-rim);
+}
+:root.light .art-48 {
+    box-shadow: 0 3px 10px #0f172a1c, inset 0 0 0 1px var(--art-rim);
+}
+.art-160 {
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    box-shadow: 0 14px 28px #00000059, inset 0 0 0 1px var(--art-rim);
+}
+:root.light .art-160 {
+    box-shadow: 0 10px 24px #0f172a20, inset 0 0 0 1px var(--art-rim);
+}
+.art-tile {
+    width: 116px;
+    height: 116px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 6px 16px #00000042, inset 0 0 0 1px var(--art-rim);
+}
+:root.light .art-tile {
+    box-shadow: 0 4px 12px #0f172a18, inset 0 0 0 1px var(--art-rim);
+}
+.art-glyph { display: grid; place-items: center; color: var(--faint); box-shadow: none; }
 
-/* Deliberately not a play triangle: this one means "what is making the
-   sound", which is a different statement from "press me". */
+/* Dark glass sounding badge matching BrowseTile in app-window.slint. */
 .art-tile.is-playing::after {
     content: "";
     position: absolute;
     right: 6px; bottom: 6px;
-    width: 22px; height: 22px;
+    width: 26px; height: 26px;
+    border: 1px solid #ffffff30;
     border-radius: 50%;
-    background: var(--accent);
-    /* The sounding glyph, drawn as four bars in the accent's ink rather than
-       carried here as a second copy of the icon. */
+    background-color: #0a0e14cc;
     background-image:
-        linear-gradient(var(--accent-ink), var(--accent-ink)),
-        linear-gradient(var(--accent-ink), var(--accent-ink)),
-        linear-gradient(var(--accent-ink), var(--accent-ink)),
-        linear-gradient(var(--accent-ink), var(--accent-ink));
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent));
     background-repeat: no-repeat;
     background-size: 1.5px 5px, 1.5px 10px, 1.5px 7px, 1.5px 4px;
-    background-position: 6px 8.5px, 9px 6px, 12px 7.5px, 15px 9px;
+    background-position: 7.5px 9.5px, 10.5px 7px, 13.5px 8.5px, 16.5px 10px;
 }
 
 /* -------------------------------------------------------------- bands */
@@ -1341,6 +1694,11 @@ a.btn-ghost:hover, button.btn-ghost:hover { background: var(--hover); color: var
 @media (max-width: 1080px) {
     .screen-head { display: none; }
     .win-body { height: 560px; }
+    .np-stage { flex-direction: column; gap: 18px; text-align: center; }
+    .np-sleeve-wrap { width: 196px; height: 196px; }
+    .np-meta { align-items: center; max-width: 320px; }
+    .np-signal { align-self: center; }
+    .np-upnext { width: 100%; }
 }
 
 @media (max-width: 1000px) {

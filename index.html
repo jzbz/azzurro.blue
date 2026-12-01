@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="canonical" href="https://azzurro.blue/">
 
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#080d13">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azzurro">
@@ -47,7 +47,7 @@
         if (localStorage.getItem("azzurro-theme") === "light") {
             document.documentElement.classList.add("light");
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) { m.setAttribute("content", "#f4f6f8"); }
+            if (m) { m.setAttribute("content", "#e6edf4"); }
         }
     } catch (e) {
         /* No storage available. The stylesheet's dark default stands. */
@@ -103,6 +103,7 @@
     <symbol viewBox="0 0 24 24" id="i-bluetooth"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-headphones"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-broadcast"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/> <path d="M19.075 4.933a10 10 0 0 1 0 14.134"/> <path d="M4.925 19.067a10 10 0 0 1 0-14.134"/> <path d="M7.753 16.239a6 6 0 0 1 0-8.478"/> <circle cx="12" cy="12" r="2"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-close"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   </defs>
 </svg>
 
@@ -165,17 +166,17 @@
 </section>
 
 <!-- ----------------------------------------------------------- window -->
-<!-- Rebuilt from the app's own geometry in ui/app-window.slint: a 268px
-     sidebar, a flexible centre, a 330px queue that slides to zero, and an 88px
-     transport bar across the bottom. Not a screenshot — a screenshot of a
-     controller shows somebody's library and the addresses on their network,
-     and the metainfo file says as much. The sleeves and the track names are
-     invented for this page. -->
+<!-- Rebuilt from the app's own geometry in ui/app-window.slint: rounded
+     floating glass panels separated by an 8px gutter — a 268px sidebar, a
+     flexible centre with a Studio Hi-Fi Now Playing stage, a 330px queue, and
+     an 82px floating transport dock across the bottom. Not a screenshot — the
+     sleeves and track names are invented for this page. -->
 <section class="window-section" id="window">
   <div class="wrap-wide">
     <h2 class="visually-hidden" id="window-h">The window</h2>
     <figure class="stage" aria-labelledby="window-h">
       <div class="win has-tint" id="win" style="--tint: #bd682a">
+        <div class="win-ambient" aria-hidden="true"></div>
         <div class="win-wash" aria-hidden="true"></div>
 
         <div class="win-bar">
@@ -183,6 +184,7 @@
           <span class="win-title">Azzurro</span>
         </div>
 
+        <div class="win-shell">
         <div class="win-body">
 
           <!-- The sidebar is the player's own screen list, not a list of
@@ -209,16 +211,19 @@
             <span class="rail-item"><svg class="ico" aria-hidden="true"><use href="#i-broadcast"/></svg><span>TuneIn</span></span>
 
             <div class="rail-spacer"></div>
+            <div class="rail-divider" aria-hidden="true"></div>
             <span class="rail-item"><svg class="ico" aria-hidden="true"><use href="#i-station"/></svg><span>My Stations</span></span>
             <span class="rail-item"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></span>
             <span class="rail-item"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span>Help</span></span>
           </div>
 
           <!-- The centre pane is whatever the player last described. Every
-               row and tile here came off the wire as XML. -->
+               row and tile here came off the wire as XML. Clicking the sleeve
+               in the transport dock opens the Studio Hi-Fi Now Playing stage
+               over this pane. -->
           <div class="content">
             <div class="browse-head">
-              <span class="btn btn-ghost btn-icon is-quiet"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></span>
+              <span class="btn btn-ghost btn-icon btn-framed"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></span>
               <span class="browse-title">Halve Moon</span>
               <span class="select"><svg class="ico" aria-hidden="true"><use href="#i-browse"/></svg>Local Music<svg class="ico" aria-hidden="true"><use href="#i-collapse"/></svg></span>
             </div>
@@ -243,21 +248,67 @@
               </span>
             </div>
 
-            <p class="section-label shelf-label">More from Halve Moon</p>
-            <div class="shelf" role="list" aria-label="More from Halve Moon (illustration)">
-              <span class="tile" role="listitem"><span class="art art-tile is-playing" data-sleeve="0" aria-hidden="true"></span><span class="tile-title">Lantern Season</span><span class="tile-sub">2024</span></span>
-              <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="1" aria-hidden="true"></span><span class="tile-title">Blue Hour</span><span class="tile-sub">2022</span></span>
-              <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="2" aria-hidden="true"></span><span class="tile-title">Paper Boats</span><span class="tile-sub">2021</span></span>
-              <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="4" aria-hidden="true"></span><span class="tile-title">Sightlines</span><span class="tile-sub">2019</span></span>
-              <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="5" aria-hidden="true"></span><span class="tile-title">Winter Almanac</span><span class="tile-sub">2017</span></span>
+            <p class="shelf-label">More from Halve Moon</p>
+            <div class="shelf-wrap">
+              <div class="shelf" role="list" aria-label="More from Halve Moon (illustration)">
+                <span class="tile" role="listitem"><span class="art art-tile is-playing" data-sleeve="0" aria-hidden="true"></span><span class="tile-title">Lantern Season</span><span class="tile-sub">2024</span></span>
+                <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="1" aria-hidden="true"></span><span class="tile-title">Blue Hour</span><span class="tile-sub">2022</span></span>
+                <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="2" aria-hidden="true"></span><span class="tile-title">Paper Boats</span><span class="tile-sub">2021</span></span>
+                <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="4" aria-hidden="true"></span><span class="tile-title">Sightlines</span><span class="tile-sub">2019</span></span>
+                <span class="tile" role="listitem"><span class="art art-tile" data-sleeve="5" aria-hidden="true"></span><span class="tile-title">Winter Almanac</span><span class="tile-sub">2017</span></span>
+              </div>
+              <div class="shelf-fade" aria-hidden="true"></div>
             </div>
 
-            <p class="section-label shelf-label">Tracks</p>
+            <p class="shelf-label">Tracks</p>
             <div class="rows">
-              <span class="brow"><b class="brow-n">1</b><span class="art art-36 art-glyph" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-track"/></svg></span><span class="track-id"><span class="track-title">Long Way Round</span><span class="track-artist">Halve Moon</span></span><span class="badge">HR</span><svg class="ico brow-go" aria-hidden="true"><use href="#i-forward"/></svg></span>
-              <span class="brow is-playing"><b class="brow-n">2</b><span class="art art-36" data-sleeve="0" aria-hidden="true"></span><span class="track-id"><span class="track-title">Lantern Season</span><span class="track-artist">Halve Moon</span></span><span class="badge">HR</span><svg class="ico brow-go brow-sounding" aria-hidden="true"><use href="#i-sounding"/></svg></span>
-              <span class="brow"><b class="brow-n">3</b><span class="art art-36 art-glyph" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-track"/></svg></span><span class="track-id"><span class="track-title">Harbour Lights</span><span class="track-artist">Halve Moon</span></span><span class="badge">CD</span><svg class="ico brow-go" aria-hidden="true"><use href="#i-forward"/></svg></span>
-              <span class="brow"><b class="brow-n">4</b><span class="art art-36 art-glyph" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-track"/></svg></span><span class="track-id"><span class="track-title">Stray Current</span><span class="track-artist">Halve Moon</span></span><span class="badge">CD</span><svg class="ico brow-go" aria-hidden="true"><use href="#i-forward"/></svg></span>
+              <span class="brow"><b class="brow-n">1</b><span class="track-id"><span class="track-title">Long Way Round</span><span class="track-artist">Halve Moon</span></span><span class="badge">HR</span><svg class="ico brow-go" aria-hidden="true"><use href="#i-forward"/></svg></span>
+              <span class="brow is-playing"><b class="brow-n brow-sounding"><svg class="ico" aria-hidden="true"><use href="#i-sounding"/></svg></b><span class="track-id"><span class="track-title">Lantern Season</span><span class="track-artist">Halve Moon</span></span><span class="badge">HR</span><svg class="ico brow-go brow-sounding" aria-hidden="true"><use href="#i-play"/></svg></span>
+              <span class="brow"><b class="brow-n">3</b><span class="track-id"><span class="track-title">Harbour Lights</span><span class="track-artist">Halve Moon</span></span><span class="badge">CD</span><svg class="ico brow-go" aria-hidden="true"><use href="#i-forward"/></svg></span>
+              <span class="brow"><b class="brow-n">4</b><span class="track-id"><span class="track-title">Stray Current</span><span class="track-artist">Halve Moon</span></span><span class="badge">CD</span><svg class="ico brow-go" aria-hidden="true"><use href="#i-forward"/></svg></span>
+            </div>
+
+            <!-- Studio Hi-Fi Now Playing stage, toggled from the transport sleeve. -->
+            <div class="np-overlay" id="npOverlay" role="region" aria-label="Now Playing (illustration)" hidden>
+              <div class="np-overlay-scrim" aria-hidden="true"></div>
+              <div class="np-overlay-inner">
+                <div class="np-crown">
+                  <span class="np-eyebrow">NOW PLAYING &middot; KITCHEN</span>
+                  <button class="btn btn-ghost btn-icon btn-framed" id="npClose" type="button" aria-label="Close Now Playing">
+                    <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+                  </button>
+                </div>
+                <div class="np-stage">
+                  <div class="np-sleeve-wrap">
+                    <div class="np-sleeve-aura" aria-hidden="true"></div>
+                    <span class="art np-sleeve" id="npStageArt" data-sleeve="0" aria-hidden="true"></span>
+                  </div>
+                  <div class="np-meta">
+                    <div class="np-headings">
+                      <span class="np-stage-title" id="npStageTitle">Lantern Season</span>
+                      <span class="np-stage-artist" id="npStageArtist">Halve Moon</span>
+                      <span class="np-stage-album" id="npStageAlbum">Lantern Season</span>
+                    </div>
+                    <div class="np-signal" id="npSignal">
+                      <span class="np-signal-dot" aria-hidden="true"></span>
+                      <span class="np-signal-tier" id="npStageTier">HR</span>
+                      <span class="np-signal-sep" aria-hidden="true">|</span>
+                      <span class="np-signal-fmt" id="npStageFmt">FLAC 24/96</span>
+                    </div>
+                    <div class="np-upnext" id="npUpNext">
+                      <span class="np-upnext-label">UP NEXT</span>
+                      <button class="np-upnext-row" id="npNextOne" type="button">
+                        <span class="np-upnext-title">Blue Hour</span>
+                        <span class="np-upnext-time">5:21</span>
+                      </button>
+                      <button class="np-upnext-row is-dim" id="npNextTwo" type="button">
+                        <span class="np-upnext-title">Paper Boats</span>
+                        <span class="np-upnext-time">4:30</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -274,7 +325,8 @@
               <li class="queue-band" role="presentation" aria-hidden="true">CURRENTLY PLAYING</li>
               <li class="track is-live" role="option" aria-selected="true" tabindex="0"
                   data-sleeve="0" data-title="Lantern Season"
-                  data-artist="Halve Moon"
+                  data-artist="Halve Moon" data-album="Lantern Season"
+                  data-format="FLAC 24/96"
                   data-tint="#bd682a" data-length="3:58">
                 <span class="art art-36" data-sleeve="0" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Lantern Season</span><span class="track-artist">Halve Moon</span></span>
@@ -285,7 +337,8 @@
               <li class="queue-band" role="presentation" aria-hidden="true">UP NEXT</li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="1" data-title="Blue Hour"
-                  data-artist="The Ninth Wave"
+                  data-artist="The Ninth Wave" data-album="Blue Hour"
+                  data-format="FLAC 16/44.1"
                   data-tint="#2c69be" data-length="5:21">
                 <span class="art art-36" data-sleeve="1" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Blue Hour</span><span class="track-artist">The Ninth Wave</span></span>
@@ -295,7 +348,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="2" data-title="Paper Boats"
-                  data-artist="Ivo Anhalt"
+                  data-artist="Ivo Anhalt" data-album="Paper Boats"
+                  data-format="MQA Studio 24/192"
                   data-tint="#3dbe82" data-length="4:30">
                 <span class="art art-36" data-sleeve="2" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Paper Boats</span><span class="track-artist">Ivo Anhalt</span></span>
@@ -305,7 +359,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="3" data-title="Cadence"
-                  data-artist="Marta Reyes"
+                  data-artist="Marta Reyes" data-album="Cadence"
+                  data-format="FLAC 24/96"
                   data-tint="#be4480" data-length="4:12">
                 <span class="art art-36" data-sleeve="3" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Cadence</span><span class="track-artist">Marta Reyes</span></span>
@@ -315,7 +370,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="4" data-title="Sightlines"
-                  data-artist="Oyster Club"
+                  data-artist="Oyster Club" data-album="Sightlines"
+                  data-format="FLAC 16/44.1"
                   data-tint="#41beba" data-length="6:02">
                 <span class="art art-36" data-sleeve="4" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Sightlines</span><span class="track-artist">Oyster Club</span></span>
@@ -325,7 +381,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="5" data-title="Winter Almanac"
-                  data-artist="Field Notes"
+                  data-artist="Field Notes" data-album="Winter Almanac"
+                  data-format="FLAC 16/44.1"
                   data-tint="" data-length="3:44">
                 <span class="art art-36" data-sleeve="5" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Winter Almanac</span><span class="track-artist">Field Notes</span></span>
@@ -335,7 +392,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="0" data-title="Harbour Lights"
-                  data-artist="Halve Moon"
+                  data-artist="Halve Moon" data-album="Lantern Season"
+                  data-format="FLAC 16/44.1"
                   data-tint="#bd682a" data-length="4:41">
                 <span class="art art-36" data-sleeve="0" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Harbour Lights</span><span class="track-artist">Halve Moon</span></span>
@@ -345,7 +403,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="0" data-title="Stray Current"
-                  data-artist="Halve Moon"
+                  data-artist="Halve Moon" data-album="Lantern Season"
+                  data-format="FLAC 16/44.1"
                   data-tint="#bd682a" data-length="3:27">
                 <span class="art art-36" data-sleeve="0" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Stray Current</span><span class="track-artist">Halve Moon</span></span>
@@ -355,7 +414,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="1" data-title="Slack Water"
-                  data-artist="The Ninth Wave"
+                  data-artist="The Ninth Wave" data-album="Blue Hour"
+                  data-format="FLAC 16/44.1"
                   data-tint="#2c69be" data-length="4:58">
                 <span class="art art-36" data-sleeve="1" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Slack Water</span><span class="track-artist">The Ninth Wave</span></span>
@@ -365,7 +425,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="3" data-title="Bell Tower"
-                  data-artist="Marta Reyes"
+                  data-artist="Marta Reyes" data-album="Cadence"
+                  data-format="FLAC 24/96"
                   data-tint="#be4480" data-length="5:33">
                 <span class="art art-36" data-sleeve="3" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">Bell Tower</span><span class="track-artist">Marta Reyes</span></span>
@@ -375,7 +436,8 @@
               </li>
               <li class="track" role="option" aria-selected="false" tabindex="-1"
                   data-sleeve="4" data-title="The Undertow"
-                  data-artist="Oyster Club"
+                  data-artist="Oyster Club" data-album="Sightlines"
+                  data-format="FLAC 16/44.1"
                   data-tint="#41beba" data-length="5:08">
                 <span class="art art-36" data-sleeve="4" aria-hidden="true"></span>
                 <span class="track-id"><span class="track-title">The Undertow</span><span class="track-artist">Oyster Club</span></span>
@@ -393,18 +455,22 @@
           </div>
         </div>
 
-        <!-- The transport bar. The seek rail runs the full width along its top
-             edge; the left group is exactly as wide as the sidebar. -->
+        <!-- The floating transport dock with an embedded inset progress rail. -->
         <div class="transport">
           <div class="transport-wash" aria-hidden="true"></div>
-          <div class="scrub"><span class="scrub-fill" id="scrubFill"><span class="scrub-handle"></span></span></div>
+          <div class="scrub-wrap">
+            <div class="scrub"><span class="scrub-fill" id="scrubFill"><span class="scrub-handle"></span></span></div>
+          </div>
 
           <div class="transport-row">
             <div class="np">
-              <span class="art art-52" id="npArt" data-sleeve="0" aria-hidden="true"></span>
+              <button class="np-art-btn" id="npOpen" type="button" aria-expanded="false"
+                      aria-controls="npOverlay" aria-label="Open Now Playing">
+                <span class="art art-48" id="npArt" data-sleeve="0" aria-hidden="true"></span>
+              </button>
               <span class="np-id">
                 <span class="np-title" id="npTitle">Lantern Season</span>
-                <span class="np-line"><span class="np-artist" id="npArtist">Halve Moon</span><span class="badge" id="npBadge">HR</span></span>
+                <span class="np-line"><span class="np-artist" id="npArtist">Halve Moon</span><span class="badge badge-accent" id="npBadge">HR</span></span>
               </span>
             </div>
 
@@ -435,8 +501,9 @@
               <div class="level">
                 <span class="btn btn-ghost btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
                 <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-less"/></svg></span>
-                <span class="level-bar"><span class="level-fill"></span><span class="level-read">38</span></span>
+                <span class="level-bar"><span class="level-fill"><span class="level-thumb"></span></span></span>
                 <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg></span>
+                <span class="level-read">38</span>
               </div>
 
               <span class="btn btn-ghost btn-icon is-active"><svg class="ico" aria-hidden="true"><use href="#i-queue"/></svg></span>
@@ -464,8 +531,9 @@
                 <div class="level level-sm">
                   <span class="btn btn-ghost btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-less"/></svg></span>
-                  <span class="level-bar"><span class="level-fill" style="width:38%"></span><span class="level-read">38</span></span>
+                  <span class="level-bar"><span class="level-fill" style="width:38%"><span class="level-thumb"></span></span></span>
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg></span>
+                  <span class="level-read">38</span>
                 </div>
                 <div class="device-badges">
                   <span class="badge badge-round"><svg class="ico" aria-hidden="true"><use href="#i-grouped"/></svg>Leading 2 players</span>
@@ -481,8 +549,9 @@
                 <div class="level level-sm">
                   <span class="btn btn-ghost btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-less"/></svg></span>
-                  <span class="level-bar"><span class="level-fill" style="width:24%"></span><span class="level-read">24</span></span>
+                  <span class="level-bar"><span class="level-fill" style="width:24%"><span class="level-thumb"></span></span></span>
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg></span>
+                  <span class="level-read">24</span>
                 </div>
                 <div class="device-badges">
                   <span class="badge badge-round"><svg class="ico" aria-hidden="true"><use href="#i-grouped"/></svg>Following Kitchen</span>
@@ -498,8 +567,9 @@
                 <div class="level level-sm">
                   <span class="btn btn-ghost btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-less"/></svg></span>
-                  <span class="level-bar"><span class="level-fill" style="width:12%"></span><span class="level-read">12</span></span>
+                  <span class="level-bar"><span class="level-fill" style="width:12%"><span class="level-thumb"></span></span></span>
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg></span>
+                  <span class="level-read">12</span>
                 </div>
                 <div class="device-badges">
                   <span class="btn btn-ghost btn-icon btn-tiny"><svg class="ico" aria-hidden="true"><use href="#i-group"/></svg></span>
@@ -513,6 +583,7 @@
             </div>
             <span class="field field-sm"><span class="placeholder">Add a player by address</span></span>
           </div>
+        </div>
         </div>
       </div>
 
