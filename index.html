@@ -708,14 +708,22 @@
     </div>
 
     <p class="note">
-      Linux, as a Flatpak bundle for x86_64 or aarch64. It carries its own
-      runtime, so it does not care what your distribution ships. Download the
-      bundle for your architecture, then:
+      Linux, from <a href="https://flatpark.org/apps/blue.azzurro.Azzurro">FlatPark</a>
+      for <code>x86_64</code> or <code>aarch64</code>. Add the remote once, then
+      install (or download a standalone <code>.flatpak</code> bundle from
+      Releases):
     </p>
 
-    <div class="cmd" data-copy="flatpak install ./azzurro-*.flatpak">
-      <code tabindex="0">flatpak install ./azzurro-*.flatpak</code>
-      <button class="copy" type="button" aria-label="Copy the Flatpak command">
+    <div class="cmd cmd-dim" data-copy="flatpak remote-add flatpark https://dl.flatpark.org/flatpark.flatpakrepo">
+      <code tabindex="0">flatpak remote-add flatpark https://dl.flatpark.org/flatpark.flatpakrepo</code>
+      <button class="copy" type="button" aria-label="Copy the FlatPark remote command">
+        <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+      </button>
+    </div>
+
+    <div class="cmd" data-copy="flatpak install flatpark blue.azzurro.Azzurro">
+      <code tabindex="0">flatpak install flatpark blue.azzurro.Azzurro</code>
+      <button class="copy" type="button" aria-label="Copy the Flatpak install command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
